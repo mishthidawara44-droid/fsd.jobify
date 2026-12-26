@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobify — Official ATS Job Board &amp; Career Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="dark"]{--bg:#140a22;--surface:rgba(62,34,90,.42);--solid:#24143a;--fg:#f6eefc;--muted:#bfaed2;--line:rgba(226,190,255,.2);--accent:#f3a6d8;--on:#2a0f2c;--shadow:transparent;--lime:#d7ff3f;--coral:#ff6b4a;--sky:#8fd8ff;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6effc;--surface:rgba(255,255,255,.7);--solid:#fff;--fg:#2a1540;--muted:#6b5684;--line:rgba(90,40,130,.2);--accent:#a3237a;--on:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 600px at 90% 0,rgba(176,92,220,.35),transparent 70%),radial-gradient(700px 500px at 0 60%,rgba(120,60,180,.22),transparent 70%),var(--bg);color:var(--fg);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.5}
+h1,h2,h3,.brand,.stat-value,.num,.pipe b{font-family:'Jost',system-ui,sans-serif;font-weight:400;line-height:1.08;letter-spacing:0}
+h2{margin-top:0}
+em{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--accent)}
+button,input,select,textarea,.apply-link{font:inherit;font-weight:400;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.55rem .9rem;min-width:0;box-shadow:none}
+select option{background:var(--solid)}
+button,.apply-link{cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled),.apply-link:hover{transform:translate(-2px,-2px);box-shadow:0 0 18px rgba(243,166,216,.4)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary,.apply-link,.hero .primary{background:linear-gradient(100deg,#f9c3e6,#e58fd0);color:#2a0f2c;border-color:transparent;font-weight:500;text-decoration:none}
+.navbar{position:sticky;top:10px;z-index:20;max-width:1120px;margin:10px auto 0;width:calc(100% - 20px);display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;padding:.65rem .9rem}
+.brand-wrap,.nav-tabs,.nav-actions,.card-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.brand{letter-spacing:.35em;text-transform:uppercase;font-size:1.15rem;font-weight:400;color:var(--fg);text-decoration:none}
+.brand::before{content:"✦ ";color:var(--accent)}
+.nav-btn{box-shadow:none;border-color:transparent;background:transparent;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;padding:.35rem .7rem}
+.nav-btn.active{background:transparent;color:var(--accent);border-color:transparent;border-bottom-color:var(--accent);border-radius:0}
+.tagline-pill,.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:.1rem .65rem;font-size:.75rem;font-weight:400;background:transparent;color:var(--muted)}
+.badge{margin-right:.35rem}
+.badge.open{background:rgba(243,166,216,.16);color:var(--accent)}
+.hidden{display:none}
+.container{max-width:1140px;margin:1.5rem auto 3rem;padding:0 1rem}
+.availability-banner{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin-bottom:1.3rem;font-size:.9rem}
+.status-dot{display:inline-block;border-radius:99px;padding:.15rem .7rem;font-weight:400;border:1px solid var(--line);background:rgba(243,166,216,.16);color:var(--accent)}
+.status-dot.warn{background:rgba(255,209,102,.16);color:var(--fg)}
+.view{display:none}.view.active{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.navbar,.hero,.panel,.stat-card,.feature-card,.filters,.job-card,.auth-card,.pipe div{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px);color:var(--fg)}
+.hero,.panel,.stat-card,.feature-card,.filters,.job-card,.auth-card{padding:1.15rem}
+.hero{background:linear-gradient(120deg,rgba(44,20,70,.2),rgba(150,70,180,.3));min-height:430px;display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:center;padding:2.5rem 2rem;overflow:hidden}
+.hero h1{font-size:clamp(2.1rem,6vw,4rem);font-weight:300;margin:.8rem 0}
+.hero mark,.hero h1 em{background:none;color:var(--accent);transform:none;padding:0;display:inline-block}
+.hero button:not(.primary){color:var(--fg)}
+.kicker{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}
+.stack{position:relative;height:340px}
+.orb{position:absolute;inset:0;margin:auto;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3f6,#d88be0 35%,#6b2f91 70%,#2a1145);box-shadow:0 0 80px rgba(216,139,224,.65)}
+.orb::after{content:"";position:absolute;inset:40% -18%;border:1px solid #f9c3e6;border-radius:50%;rotate:-18deg}
+.ticket{position:absolute;width:auto;max-width:190px;padding:1rem;border-radius:16px;background:rgba(36,18,56,.62);color:#f6eefc;border:1px solid rgba(249,195,230,.3);box-shadow:none;backdrop-filter:blur(10px);font-size:.85rem;animation:bob 5s ease-in-out infinite}
+.ticket b{display:block;font:400 1.05rem 'Jost',sans-serif;color:#f9c3e6}
+.ticket:nth-child(2){top:5px;left:0;right:auto}
+.ticket:nth-child(3){top:120px;right:0;left:auto;animation-delay:-1.5s}
+.ticket:nth-child(4){top:250px;left:6%;right:auto;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -10px}}
+.marquee{overflow:hidden;background:transparent;color:var(--muted);border-block:1px solid var(--line);margin:1.6rem 0;white-space:nowrap;font-weight:400;letter-spacing:.2em;font-size:.8rem;padding:.5rem 0}
+.marquee div{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.grid-3,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-bottom:1.3rem}
+.feature-card button{background:transparent;color:var(--fg)}
+.feature-card h3{font-size:1.5rem;margin:.2rem 0}
+.num{color:var(--accent);opacity:1;font-size:1.4rem}
+.stat-value{font-size:2.8rem;font-weight:400;color:var(--accent)}
+.stat-label{font-weight:500}.stat-sub,.job-meta{color:var(--muted);font-size:.88rem}
+.filters{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.3rem}
+.filters input{flex:1 1 200px}
+.jobs-list{display:grid;gap:1rem}
+.job-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.9rem;transition:transform .2s,border-color .2s}
+.job-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.job-title{margin:0 0 .4rem;font-size:1.3rem}
+.pagination{display:flex;justify-content:center;gap:.8rem;align-items:center;margin-top:1.4rem}
+.cv-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;align-items:start}
+.form-group{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}.form-group label{font-weight:500;font-size:.86rem}
+textarea{resize:vertical}
+.sheet{background:var(--solid);color:var(--fg)}
+.sheet h1{font-size:2.3rem}
+.meter{height:14px;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:1rem}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9d5fd6,#f3a6d8);transition:width .3s}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.7rem;margin-bottom:1.2rem}
+.pipe div{padding:.6rem .8rem;font-weight:500}
+.pipe b{display:block;font-size:2rem;color:var(--accent)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.7rem;border-bottom:1px dashed var(--line)}
+.auth-card{max-width:440px;margin:1rem auto}
+.msg{display:none;margin-top:.9rem;padding:.6rem;border-radius:10px;border:1px solid var(--line);color:var(--fg)}
+.msg.ok{display:block;background:#cdf5dc;color:#17130f}.msg.err,.danger{background:rgba(255,90,120,.2);color:var(--fg)}.msg.err{display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;border-top:1px solid var(--accent);padding-top:.7rem;color:var(--muted)}
+.steps li::before{content:"0" counter(s);color:var(--accent);display:block;font-size:1.3rem}
+.steps b{display:block;color:var(--fg);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
+.section-head{font-size:1.8rem;margin:.2rem 0 1rem;font-weight:300}
+.msg-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:1.3rem;align-items:start}
+.thread-item{width:100%;text-align:left;padding:.75rem;border-radius:10px;border:1px solid var(--line);background:transparent;margin-bottom:.5rem}
+.thread-item.active{border-color:var(--accent);background:rgba(243,166,216,.12)}
+.msg-log{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;margin-bottom:.9rem;padding-right:.25rem}
+.msg-bubble{padding:.65rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.msg-bubble.mine{border-color:var(--accent);background:rgba(243,166,216,.1)}
+@media (max-width:820px){.hero,.cv-layout,.msg-layout{grid-template-columns:minmax(0,1fr)}.hero{padding:1.6rem 1.2rem}.navbar{position:static}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.navbar,.availability-banner,.cv-form-col,#meterWrap{display:none!important}.cv-layout{display:block}.sheet{box-shadow:none;border:0;background:#fff;color:#111;--muted:#444;--accent:#6b2f91;backdrop-filter:none}body{background:#fff}}
+</style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand-wrap">
+      <a class="brand" href="#home" data-nav="home">Jobify</a>
+      <span class="tagline-pill">Real roles. Zero fluff. Direct ATS links.</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary">
+      <button class="nav-btn active" data-nav="home" type="button">Home</button>
+      <button class="nav-btn" data-nav="jobs" type="button">Jobs</button>
+      <button class="nav-btn" data-nav="cv" type="button">CV</button>
+      <button class="nav-btn" data-nav="applications" type="button">Applications</button>
+      <button class="nav-btn" data-nav="messages" type="button">Messages</button>
+      <button class="nav-btn" data-nav="about" type="button">About</button>
+    </nav>
+
+    <div class="nav-actions">
+      <span id="navUser" class="tagline-pill hidden"></span>
+      <button class="nav-btn" data-nav="auth" id="authNavBtn" type="button">Sign Up / Log In</button>
+      <button class="theme-btn" id="themeToggle" type="button">Theme</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="availability-banner" role="status">
+      <div>
+        <span class="status-dot" id="apiStatus">Checking job feed...</span>
+        <strong id="availabilityText" style="margin-left:0.45rem;">Loading live role availability</strong>
+      </div>
+      <div class="tagline-pill" id="lastSyncLabel">Sources: Greenhouse · Lever · Ashby</div>
+    </div>
+
+    <!-- HOME -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div>
+          <span class="kicker">Your career workspace</span>
+          <h1>Find work that feels like <em>your future.</em></h1>
+          <p>Find open roles from direct ATS listings, tailor your CV and track every application in one tab.</p>
+          <div class="card-actions">
+            <button class="primary" data-nav="jobs" type="button">Browse Jobs →</button>
+            <button data-nav="cv" type="button">Build CV</button>
+            <button data-nav="applications" type="button">Track Applications</button>
+          </div>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <div class="orb"></div>
+          <div class="ticket"><b>01 Discover</b>Search live openings</div>
+          <div class="ticket"><b>02 Tailor</b>Shape your CV</div>
+          <div class="ticket"><b>03 Track</b>Follow every step</div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true"><div>GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ </div></div>
+      <span class="kicker">What's inside</span>
+      <h2 class="section-head">Built for a <em>meaningful</em> job search.</h2>
+      <div class="grid-3">
+        <article class="feature-card">
+          <span class="num">01</span><h3>Live Availability</h3>
+          <p>See total active openings, company coverage, and provider counts synced from MongoDB.</p>
+          <button data-nav="jobs" type="button">Go to Jobs</button>
+        </article>
+        <article class="feature-card">
+          <span class="num">02</span><h3>Instant CV Preview</h3>
+          <p>Edit your summary, skills, and experience with live preview and print-to-PDF support.</p>
+          <button data-nav="cv" type="button">Open CV Builder</button>
+        </article>
+        <article class="feature-card">
+          <span class="num">03</span><h3>Application Pipeline</h3>
+          <p>Save jobs straight from the board and move them across Saved, Applied, Interview, and Offer.</p>
+          <button data-nav="applications" type="button">View Tracker</button>
+        </article>
+      </div>
+      <span class="kicker">The process</span>
+      <h2 class="section-head">From first search to <em>final offer.</em></h2>
+      <ol class="steps">
+        <li><b>Discover</b>Search openings by role, company or place.</li>
+        <li><b>Shortlist</b>Save the roles that suit you.</li>
+        <li><b>Tailor</b>Match your CV to the role.</li>
+        <li><b>Apply</b>Use the direct apply link.</li>
+        <li><b>Track</b>Update each stage until the offer.</li>
+      </ol>
+    </section>
+
+    <!-- JOBS -->
+    <section class="view" id="view-jobs">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Available Jobs</div>
+          <div class="stat-value" id="totalJobs">0</div>
+          <div class="stat-sub">Active openings in feed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Companies</div>
+          <div class="stat-value" id="totalCompanies">0</div>
+          <div class="stat-sub">Hiring organizations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ATS Sources</div>
+          <div class="stat-value" id="totalSources">0</div>
+          <div class="stat-sub">Greenhouse · Lever · Ashby</div>
+        </div>
+      </div>
+
+      <form class="filters" id="filterForm">
+        <input type="search" id="searchInput" placeholder="Search role, company, location..." />
+        <select id="providerFilter">
+          <option value="">All Providers</option>
+          <option value="greenhouse">Greenhouse</option>
+          <option value="lever">Lever</option>
+          <option value="ashby">Ashby</option>
+        </select>
+        <select id="companyFilter">
+          <option value="">All Companies</option>
+        </select>
+        <button class="primary" type="submit">Search</button>
+      </form>
+
+      <div class="jobs-list" id="jobsList">
+        <div class="panel">Loading jobs...</div>
+      </div>
+
+      <div class="pagination">
+        <button id="prevPage" type="button">Prev</button>
+        <span id="pageInfo">Page 1 of 1</span>
+        <button id="nextPage" type="button">Next</button>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section class="view" id="view-cv">
+      <div class="cv-layout">
+        <section class="panel cv-form-col">
+          <h2>CV Builder</h2>
+          <p class="stat-sub">Your draft saves automatically in this browser.</p>
+          <div id="meterWrap"><strong id="meterText"></strong><div class="meter"><i id="meterBar"></i></div></div>
+          <form id="cvForm">
+            <div class="form-group">
+              <label for="cvName">Full Name</label>
+              <input type="text" id="cvName" placeholder="e.g. Mishthi Dawara" />
+            </div>
+            <div class="form-group">
+              <label for="cvRole">Target Role</label>
+              <input type="text" id="cvRole" placeholder="e.g. Software / Data Engineer" />
+            </div>
+            <div class="form-group">
+              <label for="cvContact">Email &amp; Location</label>
+              <input type="text" id="cvContact" placeholder="you@example.com · Ghaziabad, India" />
+            </div>
+            <div class="form-group">
+              <label for="cvSkills">Skills</label>
+              <input type="text" id="cvSkills" placeholder="Python, JavaScript, Node.js, MongoDB, SQL" />
+            </div>
+            <div class="form-group">
+              <label for="cvSummary">Summary</label>
+              <textarea id="cvSummary" rows="3" placeholder="Concise summary of your strengths..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="cvExperience">Experience &amp; Projects</label>
+              <textarea id="cvExperience" rows="4" placeholder="Project / Role — Impact and stack"></textarea>
+            </div>
+            <div class="card-actions">
+              <button class="primary" type="submit">Save CV</button>
+              <button type="button" id="scoreCvBtn">Score CV &amp; Recommend</button>
+              <button type="button" id="printCvBtn">Print / Save PDF</button>
+            </div>
+          </form>
+          <div id="cvAiFeedback" class="hidden" style="margin-top:1rem;">
+            <hr style="border:none;border-top:1px solid var(--line);margin:0.8rem 0;" />
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;">
+              <h3 style="margin:0;">AI CV Score</h3>
+              <span class="badge open" id="cvScoreBadge">0 / 100</span>
+            </div>
+            <p class="job-meta" id="cvBreakdownText"></p>
+            <p class="job-meta" id="cvMissingText"></p>
+            <ul id="cvImprovementsList" style="padding-left:1.1rem;margin:.4rem 0 0;font-size:.9rem;"></ul>
+          </div>
+          <div id="cvHistoryWrap" style="margin-top:1rem;">
+            <hr style="border:none;border-top:1px solid var(--line);margin:0.8rem 0;" />
+            <h3 style="margin:0 0 .4rem;">Recent CV Snapshots</h3>
+            <div id="cvHistoryList" class="job-meta">Sign in and score your CV to track snapshots.</div>
+          </div>
+        </section>
+
+        <div>
+          <section class="panel sheet">
+            <h1 id="prevName" style="margin:0;">Your Name</h1>
+            <div id="prevRole" class="badge" style="margin:0.35rem 0;">Target Role</div>
+            <p id="prevContact" class="job-meta">you@example.com · Location</p>
+            <hr style="border:none;border-top:1px solid var(--line);margin:0.8rem 0;" />
+            <h3>Summary</h3>
+            <p id="prevSummary" class="job-meta">Add a summary on the left.</p>
+            <h3>Skills</h3>
+            <p id="prevSkills" class="job-meta">Add skills on the left.</p>
+            <h3>Experience &amp; Projects</h3>
+            <pre id="prevExperience" style="white-space:pre-wrap;font-family:inherit;margin:0;"></pre>
+          </section>
+
+          <section class="panel hidden" id="cvRecommendPanel" style="margin-top:1.3rem;">
+            <h3 style="margin-top:0;">Recommended Jobs</h3>
+            <div id="cvRecommendList" class="jobs-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="view" id="view-applications">
+      <div class="pipe" id="pipe"></div>
+      <section class="panel" style="margin-bottom:1rem;">
+        <h2>Add Application</h2>
+        <form class="filters" id="appForm" style="margin:0;padding:0;border:none;background:none;">
+          <input type="text" id="appCompany" placeholder="Company" required />
+          <input type="text" id="appRole" placeholder="Job Title" required />
+          <select id="appStatus">
+            <option value="Saved">Saved</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <input type="url" id="appUrl" placeholder="Job URL (optional)" />
+          <button class="primary" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Tracked Applications</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="appsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="view" id="view-messages">
+      <div class="msg-layout">
+        <section class="panel">
+          <h2 style="margin-top:0;">New Thread</h2>
+          <form id="newThreadForm">
+            <div class="form-group">
+              <label for="msgRecipient">Recipient Email</label>
+              <input type="email" id="msgRecipient" placeholder="recruiter@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="msgCompany">Company (optional)</label>
+              <input type="text" id="msgCompany" placeholder="Company name" />
+            </div>
+            <div class="form-group">
+              <label for="msgJobTitle">Job Title (optional)</label>
+              <input type="text" id="msgJobTitle" placeholder="Role title" />
+            </div>
+            <div class="form-group">
+              <label for="msgBody">Message</label>
+              <textarea id="msgBody" rows="3" placeholder="Write your message..." required></textarea>
+            </div>
+            <button class="primary" type="submit" style="width:100%;">Start Thread</button>
+          </form>
+          <div class="msg" id="msgFormStatus"></div>
+          <hr style="border:none;border-top:1px solid var(--line);margin:1rem 0;" />
+          <h3 style="margin-top:0;">Conversations</h3>
+          <div id="threadsList" class="job-meta">Sign in to view your messages.</div>
+        </section>
+
+        <section class="panel">
+          <div id="activeThreadHeader" class="job-meta" style="margin-bottom:.8rem;">Select a conversation or start a new thread.</div>
+          <div id="threadMessages" class="msg-log"></div>
+          <form id="replyForm" class="hidden">
+            <div class="form-group">
+              <label for="replyBody">Reply</label>
+              <textarea id="replyBody" rows="2" placeholder="Write a reply..." required></textarea>
+            </div>
+            <button class="primary" type="submit">Send Reply</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="view-about">
+      <section class="panel">
+        <h1>About Jobify</h1>
+        <p class="job-meta">
+          Jobify pairs an Express + MongoDB backend (<code>/api/jobs</code>, <code>/api/jobs/stats</code>, <code>/api/auth</code>) with a single-file career workspace. When the backend is unreachable, the Jobs view automatically falls back to sample openings so you can still test search and filters.
+        </p>
+      </section>
+    </section>
+
+    <!-- AUTH -->
+    <section class="view" id="view-auth">
+      <div class="auth-card">
+        <h2 id="authTitle" style="margin-top:0;">Create Account</h2>
+        <div class="card-actions" style="margin-bottom:1rem;">
+          <button class="primary" id="tabSignup" type="button">Sign Up</button>
+          <button id="tabLogin" type="button">Log In</button>
+          <button class="danger hidden" id="logoutBtn" type="button">Log Out</button>
+        </div>
+        <form id="authForm">
+          <div class="form-group" id="authNameGroup">
+            <label for="authName">Full Name</label>
+            <input type="text" id="authName" placeholder="Your name" required />
+          </div>
+          <div class="form-group" id="authRoleGroup">
+            <label for="authRole">Role</label>
+            <select id="authRole">
+              <option value="jobseeker">Jobseeker</option>
+              <option value="recruiter">Recruiter</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="authEmail">Email</label>
+            <input type="email" id="authEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" minlength="6" placeholder="At least 6 characters" required />
+          </div>
+          <button class="primary" style="width:100%;" id="authSubmit" type="submit">Create Account</button>
+        </form>
+        <div class="msg" id="authMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+
+    // Safe storage wrapper (falls back to in-memory if browser blocks localStorage)
+    let storage;
+    try {
+      window.localStorage.getItem('x');
+      storage = window.localStorage;
+    } catch (_) {
+      const m = {};
+      storage = {
+        getItem: (k) => m[k] ?? null,
+        setItem: (k, v) => { m[k] = String(v); },
+        removeItem: (k) => { delete m[k]; }
+      };
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function safeUrl(raw) {
+      try {
+        const u = new URL(String(raw || ''), window.location.origin);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+      } catch (_) {
+        return '#';
+      }
+    }
+
+    async function readJsonSafe(res) {
+      const text = await res.text();
+      try {
+        return text ? JSON.parse(text) : {};
+      } catch (_) {
+        return { error: `HTTP ${res.status}` };
+      }
+    }
+
+    function getAuthToken() {
+      return storage.getItem('jobify_token') || '';
+    }
+
+    function getCurrentUser() {
+      try {
+        return JSON.parse(storage.getItem('jobify_user') || 'null');
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function authHeaders(extra = {}) {
+      const token = getAuthToken();
+      return token
+        ? { ...extra, Authorization: `Bearer ${token}` }
+        : { ...extra };
+    }
+
+    const SAMPLE_JOBS = [
+      { _id: 's1', title: 'Software Engineer - Infrastructure', company: 'Stripe', provider: 'greenhouse', location: 'Remote / US', url: 'https://stripe.com/jobs' },
+      { _id: 's2', title: 'Backend Engineer, Data Platform', company: 'Palantir', provider: 'lever', location: 'Bengaluru, India', url: 'https://www.palantir.com/careers' },
+      { _id: 's3', title: 'Full Stack Product Engineer', company: 'Linear', provider: 'ashby', location: 'Remote', url: 'https://linear.app/careers' }
+    ];
+
+    // Theme
+    const savedTheme = storage.getItem('jobify_theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      storage.setItem('jobify_theme', next);
+    });
+
+    // Navigation
+    let currentPage = 1;
+    let totalPages = 1;
+    let lastLoadedJobs = [];
+    let latestCvSnapshotId = storage.getItem('jobify_cv_snapshot_id') || null;
+    let activeThreadId = null;
+    let cachedThreads = [];
+
+    function showView(name) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${name}`));
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        if (el.classList.contains('nav-btn')) el.classList.toggle('active', el.dataset.nav === name);
+      });
+      if (name === 'jobs') {
+        loadAvailability();
+        loadJobs(currentPage);
+      }
+      if (name === 'cv') loadCvHistory();
+      if (name === 'applications') loadApps();
+      if (name === 'messages') loadThreads();
+    }
+    document.querySelectorAll('[data-nav]').forEach((el) => el.addEventListener('click', () => showView(el.dataset.nav)));
+
+    // Jobs & availability
+    async function loadAvailability() {
+      const badge = document.getElementById('apiStatus');
+      const text = document.getElementById('availabilityText');
+      try {
+        const res = await fetch('/api/jobs/stats');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await readJsonSafe(res);
+        const total = data.total ?? 0;
+        const companies = (data.byCompany || []).length;
+        const sources = (data.byProvider || []).length;
+
+        document.getElementById('totalJobs').textContent = total;
+        document.getElementById('totalCompanies').textContent = companies;
+        document.getElementById('totalSources').textContent = sources;
+
+        badge.className = 'status-dot';
+        badge.textContent = total > 0 ? 'Live Feed Active' : 'Empty DB';
+        text.textContent = total > 0
+          ? `${total} open roles available across ${companies} companies`
+          : '0 roles in MongoDB — run npm run sync:official to populate';
+
+        const companySelect = document.getElementById('companyFilter');
+        const prevValue = companySelect.value;
+        companySelect.innerHTML = '<option value="">All Companies</option>';
+        (data.byCompany || []).forEach((c) => {
+          if (c._id) {
+            const opt = document.createElement('option');
+            opt.value = c._id;
+            opt.textContent = `${c._id} (${c.count})`;
+            companySelect.appendChild(opt);
+          }
+        });
+        companySelect.value = prevValue;
+      } catch (_) {
+        badge.className = 'status-dot warn';
+        badge.textContent = 'Demo Mode';
+        text.textContent = `${SAMPLE_JOBS.length} sample openings shown (start Express + MongoDB for live sync)`;
+        document.getElementById('totalJobs').textContent = SAMPLE_JOBS.length;
+        document.getElementById('totalCompanies').textContent = 3;
+        document.getElementById('totalSources').textContent = 3;
+      }
+    }
+
+    async function loadJobs(page = 1) {
+      currentPage = page;
+      const q = document.getElementById('searchInput').value.trim();
+      const provider = document.getElementById('providerFilter').value;
+      const company = document.getElementById('companyFilter').value;
+      const listEl = document.getElementById('jobsList');
+
+      let jobs = [];
+      let liveLoaded = false;
+
+      try {
+        const params = new URLSearchParams({ page: String(page), limit: '20', q, provider, company });
+        const res = await fetch('/api/jobs?' + params.toString());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await readJsonSafe(res);
+        jobs = Array.isArray(data.jobs) ? data.jobs : [];
+        totalPages = Math.max(1, data.pages || 1);
+        liveLoaded = true;
+      } catch (_) {
+        liveLoaded = false;
+      }
+
+      if (!liveLoaded) {
+        jobs = SAMPLE_JOBS.filter((j) => {
+          if (provider && j.provider !== provider) return false;
+          if (company && j.company.toLowerCase() !== company.toLowerCase()) return false;
+          if (q && !`${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())) return false;
+          return true;
+        });
+        totalPages = 1;
+      }
+
+      if (!jobs.length) {
+        lastLoadedJobs = [];
+        listEl.innerHTML = '<div class="panel">No matching open roles right now.</div>';
+      } else {
+        lastLoadedJobs = jobs;
+        listEl.innerHTML = jobs.map((j) => {
+          const href = safeUrl(j.url);
+          return `
+            <article class="job-card">
+              <div>
+                <h3 class="job-title">${esc(j.title)}</h3>
+                <div class="job-meta">
+                  <span class="badge open">Available</span>
+                  <span class="badge">${esc(j.provider)}</span>
+                  <strong>${esc(j.company)}</strong>${j.location ? ' · ' + esc(j.location) : ''}
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" data-msg-job='${esc(JSON.stringify({ company: j.company, jobTitle: j.title }))}'>Message</button>
+                <button type="button" data-save-job='${esc(JSON.stringify({ company: j.company, role: j.title, url: href }))}'>Save</button>
+                <a class="apply-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Apply</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-msg-job]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const payload = JSON.parse(btn.dataset.msgJob);
+            document.getElementById('msgCompany').value = payload.company || '';
+            document.getElementById('msgJobTitle').value = payload.jobTitle || '';
+            showView('messages');
+          });
+        });
+
+        listEl.querySelectorAll('[data-save-job]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const payload = JSON.parse(btn.dataset.saveJob);
+            await createApplication({
+              company: payload.company,
+              role: payload.role,
+              url: safeUrl(payload.url),
+              status: 'Saved',
+              source: 'jobs-board'
+            });
+            btn.textContent = 'Saved';
+            btn.disabled = true;
+          });
+        });
+      }
+
+      document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('prevPage').disabled = currentPage <= 1;
+      document.getElementById('nextPage').disabled = currentPage >= totalPages;
+    }
+
+    document.getElementById('filterForm').addEventListener('submit', (e) => { e.preventDefault(); loadJobs(1); });
+    document.getElementById('prevPage').addEventListener('click', () => currentPage > 1 && loadJobs(currentPage - 1));
+    document.getElementById('nextPage').addEventListener('click', () => currentPage < totalPages && loadJobs(currentPage + 1));
+
+    // CV Builder & AI CV Tracker
+    const cvMap = [
+      ['cvName', 'prevName', 'Your Name'],
+      ['cvRole', 'prevRole', 'Target Role'],
+      ['cvContact', 'prevContact', 'you@example.com · Location'],
+      ['cvSkills', 'prevSkills', 'Add skills on the left.'],
+      ['cvSummary', 'prevSummary', 'Add a summary on the left.'],
+      ['cvExperience', 'prevExperience', '']
+    ];
+    function getCvPayload() {
+      return {
+        name: document.getElementById('cvName').value.trim(),
+        targetRole: document.getElementById('cvRole').value.trim(),
+        contact: document.getElementById('cvContact').value.trim(),
+        skills: document.getElementById('cvSkills').value.trim(),
+        summary: document.getElementById('cvSummary').value.trim(),
+        experience: document.getElementById('cvExperience').value.trim()
+      };
+    }
+    function syncCv() {
+      const saved = {};
+      cvMap.forEach(([inId, outId, fallback]) => {
+        const val = document.getElementById(inId).value;
+        saved[inId] = val;
+        document.getElementById(outId).textContent = val.trim() || fallback;
+      });
+      storage.setItem('jobify_cv_single', JSON.stringify(saved));
+    }
+    try {
+      const s = JSON.parse(storage.getItem('jobify_cv_single') || '{}');
+      Object.entries(s).forEach(([k, v]) => {
+        if (document.getElementById(k)) document.getElementById(k).value = v;
+      });
+    } catch (_) {}
+    syncCv();
+    document.getElementById('cvForm').addEventListener('input', syncCv);
+    document.getElementById('cvForm').addEventListener('submit', (e) => { e.preventDefault(); syncCv(); });
+    document.getElementById('printCvBtn').addEventListener('click', () => window.print());
+
+    function renderCvSnapshot(snap) {
+      if (!snap) return;
+      const box = document.getElementById('cvAiFeedback');
+      box.classList.remove('hidden');
+      document.getElementById('cvScoreBadge').textContent = `${snap.overallScore ?? 0} / 100`;
+      const b = snap.breakdown || {};
+      document.getElementById('cvBreakdownText').textContent =
+        `Summary: ${b.summary ?? 0} · Skills: ${b.skills ?? 0} · Experience: ${b.experience ?? 0} · ATS Keywords: ${b.atsKeywords ?? 0}`;
+      const missing = Array.isArray(snap.missingKeywords) && snap.missingKeywords.length
+        ? `Missing keywords: ${snap.missingKeywords.join(', ')}`
+        : 'Strong keyword coverage for your target role.';
+      document.getElementById('cvMissingText').textContent = missing;
+      document.getElementById('cvImprovementsList').innerHTML = (snap.topImprovements || [])
+        .map((item) => `<li>${esc(item)}</li>`)
+        .join('');
+    }
+
+    async function loadCvHistory() {
+      const el = document.getElementById('cvHistoryList');
+      if (!getAuthToken()) {
+        el.textContent = 'Sign in and score your CV to track snapshots.';
+        return;
+      }
+      try {
+        const res = await fetch('/api/ai/cv-history', { headers: authHeaders() });
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Failed to load history');
+        const snaps = data.snapshots || [];
+        if (!snaps.length) {
+          el.textContent = 'No CV snapshots yet.';
+          return;
+        }
+        latestCvSnapshotId = snaps[0]._id;
+        storage.setItem('jobify_cv_snapshot_id', latestCvSnapshotId);
+        el.innerHTML = snaps.slice(0, 5).map((s) => `
+          <div style="display:flex;justify-content:space-between;gap:.5rem;padding:.3rem 0;border-bottom:1px dashed var(--line);">
+            <span><strong>${esc(s.targetRole || 'General')}</strong> · ${esc(String(s.createdAt || '').slice(0, 10))}</span>
+            <span>${esc(s.overallScore)}/100 · Applied ${esc(s.appliedCount ?? 0)} · Interviews ${esc(s.interviewCount ?? 0)}</span>
+          </div>
+        `).join('');
+      } catch (err) {
+        el.textContent = err.message;
+      }
+    }
+
+    async function trackCvOutcome(snapshotId, status) {
+      if (!getAuthToken() || !snapshotId) return;
+      const outcome = String(status || '').toLowerCase();
+      if (outcome !== 'applied' && outcome !== 'interview') return;
+      try {
+        await fetch('/api/ai/track-outcome', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ snapshotId, outcome })
+        });
+      } catch (_) {}
+    }
+
+    document.getElementById('scoreCvBtn').addEventListener('click', async () => {
+      if (!getAuthToken()) {
+        showView('auth');
+        authMsg.className = 'msg err';
+        authMsg.textContent = 'Please log in to score your CV and get recommendations.';
+        return;
+      }
+      const btn = document.getElementById('scoreCvBtn');
+      btn.disabled = true;
+      btn.textContent = 'Scoring...';
+      try {
+        const cv = getCvPayload();
+        const evalRes = await fetch('/api/ai/cv-evaluate', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ cv })
+        });
+        const evalData = await readJsonSafe(evalRes);
+        if (!evalRes.ok) throw new Error(evalData.error || 'Evaluation failed');
+
+        const snap = evalData.snapshot;
+        latestCvSnapshotId = snap._id;
+        storage.setItem('jobify_cv_snapshot_id', latestCvSnapshotId);
+        renderCvSnapshot(snap);
+        await loadCvHistory();
+
+        const recRes = await fetch('/api/ai/recommend-jobs', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ cv, jobs: lastLoadedJobs.length ? lastLoadedJobs : SAMPLE_JOBS })
+        });
+        const recData = await readJsonSafe(recRes);
+        if (recRes.ok && Array.isArray(recData.recommendations)) {
+          const panel = document.getElementById('cvRecommendPanel');
+          const list = document.getElementById('cvRecommendList');
+          panel.classList.remove('hidden');
+          list.innerHTML = recData.recommendations.slice(0, 6).map((j) => {
+            const href = safeUrl(j.url);
+            const payload = esc(JSON.stringify({
+              company: j.company,
+              role: j.title,
+              url: href,
+              cvSnapshotId: latestCvSnapshotId,
+              matchScore: j.matchScore
+            }));
+            return `
+              <article class="job-card">
+                <div>
+                  <h4 class="job-title" style="font-size:1.05rem;">${esc(j.title)}</h4>
+                  <div class="job-meta">
+                    <span class="badge open">${esc(j.matchScore)}% Match</span>
+                    <strong>${esc(j.company)}</strong>${j.location ? ' · ' + esc(j.location) : ''}
+                  </div>
+                  <div class="job-meta" style="margin-top:.25rem;">${esc(j.reason || '')}</div>
+                </div>
+                <div class="card-actions">
+                  <button type="button" data-rec-save='${payload}'>Save</button>
+                  <a class="apply-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-rec-apply='${payload}'>Apply</a>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          list.querySelectorAll('[data-rec-save]').forEach((saveBtn) => {
+            saveBtn.addEventListener('click', async () => {
+              const p = JSON.parse(saveBtn.dataset.recSave);
+              await createApplication({
+                company: p.company,
+                role: p.role,
+                url: p.url,
+                status: 'Saved',
+                cvSnapshotId: p.cvSnapshotId,
+                matchScore: p.matchScore,
+                source: 'ai-recommend'
+              });
+              saveBtn.textContent = 'Saved';
+              saveBtn.disabled = true;
+            });
+          });
+
+          list.querySelectorAll('[data-rec-apply]').forEach((applyLink) => {
+            applyLink.addEventListener('click', async () => {
+              const p = JSON.parse(applyLink.dataset.recApply);
+              await createApplication({
+                company: p.company,
+                role: p.role,
+                url: p.url,
+                status: 'Applied',
+                cvSnapshotId: p.cvSnapshotId,
+                matchScore: p.matchScore,
+                source: 'ai-recommend'
+              });
+              await loadCvHistory();
+            });
+          });
+        }
+      } catch (err) {
+        const box = document.getElementById('cvAiFeedback');
+        box.classList.remove('hidden');
+        document.getElementById('cvScoreBadge').textContent = 'Error';
+        document.getElementById('cvBreakdownText').textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Score CV & Recommend';
+      }
+    });
+
+    // Applications (synced with /api/applications when authenticated, fallback to storage)
+    function getApps() {
+      try { return JSON.parse(storage.getItem('jobify_apps_single') || '[]'); }
+      catch (_) { return []; }
+    }
+    function saveApps(list) { storage.setItem('jobify_apps_single', JSON.stringify(list)); }
+
+    async function loadApps() {
+      if (getAuthToken()) {
+        try {
+          const res = await fetch('/api/applications', { headers: authHeaders() });
+          const data = await readJsonSafe(res);
+          if (res.ok && Array.isArray(data.applications)) {
+            saveApps(data.applications);
+          }
+        } catch (_) {}
+      }
+      renderApps();
+      updatePipe();
+    }
+
+    async function createApplication(payload) {
+      const entry = {
+        company: payload.company,
+        role: payload.role,
+        status: payload.status || 'Saved',
+        url: payload.url ? safeUrl(payload.url) : '',
+        date: payload.date || new Date().toISOString().slice(0, 10),
+        cvSnapshotId: payload.cvSnapshotId || latestCvSnapshotId || null,
+        matchScore: payload.matchScore ?? null,
+        source: payload.source || 'manual'
+      };
+      if (getAuthToken()) {
+        try {
+          const res = await fetch('/api/applications', {
+            method: 'POST',
+            headers: authHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify(entry)
+          });
+          const data = await readJsonSafe(res);
+          if (res.ok && data.application) {
+            const list = getApps();
+            list.unshift(data.application);
+            saveApps(list);
+            if (entry.cvSnapshotId && (entry.status === 'Applied' || entry.status === 'Interview')) {
+              await trackCvOutcome(entry.cvSnapshotId, entry.status);
+            }
+            return data.application;
+          }
+        } catch (_) {}
+      }
+      const list = getApps();
+      list.unshift(entry);
+      saveApps(list);
+      return entry;
+    }
+
+    function renderApps() {
+      const apps = getApps();
+      const body = document.getElementById('appsBody');
+      if (!apps.length) {
+        body.innerHTML = '<tr><td colspan="5" class="job-meta">No applications yet.</td></tr>';
+        return;
+      }
+      body.innerHTML = apps.map((a, i) => {
+        const link = a.url && safeUrl(a.url) !== '#'
+          ? `<a href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer">${esc(a.role)}</a>`
+          : esc(a.role);
+        const matchBadge = a.matchScore != null ? ` <span class="badge">${esc(a.matchScore)}%</span>` : '';
+        return `
+          <tr>
+            <td><strong>${esc(a.company)}</strong></td>
+            <td>${link}${matchBadge}</td>
+            <td>
+              <select data-status-idx="${i}">
+                ${['Saved', 'Applied', 'Interview', 'Offer', 'Rejected'].map((st) => `<option value="${st}" ${a.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </td>
+            <td>${esc(a.date)}</td>
+            <td><button class="danger" data-del-idx="${i}" type="button">Delete</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      body.querySelectorAll('[data-status-idx]').forEach((el) => el.addEventListener('change', async () => {
+        const list = getApps();
+        const idx = Number(el.dataset.statusIdx);
+        const item = list[idx];
+        if (!item) return;
+        const nextStatus = el.value;
+        item.status = nextStatus;
+        saveApps(list);
+        updatePipe();
+
+        if (getAuthToken() && item._id) {
+          try {
+            await fetch(`/api/applications/${encodeURIComponent(item._id)}`, {
+              method: 'PATCH',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ status: nextStatus })
+            });
+          } catch (_) {}
+        }
+        if (nextStatus === 'Applied' || nextStatus === 'Interview') {
+          await trackCvOutcome(item.cvSnapshotId || latestCvSnapshotId, nextStatus);
+        }
+      }));
+
+      body.querySelectorAll('[data-del-idx]').forEach((el) => el.addEventListener('click', async () => {
+        const list = getApps();
+        const idx = Number(el.dataset.delIdx);
+        const item = list[idx];
+        list.splice(idx, 1);
+        saveApps(list);
+        renderApps();
+        updatePipe();
+
+        if (getAuthToken() && item && item._id) {
+          try {
+            await fetch(`/api/applications/${encodeURIComponent(item._id)}`, {
+              method: 'DELETE',
+              headers: authHeaders()
+            });
+          } catch (_) {}
+        }
+      }));
+    }
+    document.getElementById('appForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawUrl = document.getElementById('appUrl').value.trim();
+      await createApplication({
+        company: document.getElementById('appCompany').value.trim(),
+        role: document.getElementById('appRole').value.trim(),
+        status: document.getElementById('appStatus').value,
+        url: rawUrl ? safeUrl(rawUrl) : '',
+        date: new Date().toISOString().slice(0, 10),
+        source: 'manual'
+      });
+      e.target.reset();
+      renderApps();
+      updatePipe();
+    });
+
+    // Messages
+    async function loadThreads() {
+      const listEl = document.getElementById('threadsList');
+      if (!getAuthToken()) {
+        listEl.textContent = 'Sign in to view and send messages.';
+        document.getElementById('replyForm').classList.add('hidden');
+        document.getElementById('threadMessages').innerHTML = '';
+        return;
+      }
+      try {
+        const res = await fetch('/api/messages/threads', { headers: authHeaders() });
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Failed to load threads');
+        cachedThreads = data.threads || [];
+        renderThreadList();
+        if (activeThreadId) {
+          const found = cachedThreads.find((t) => t._id === activeThreadId);
+          if (found) renderActiveThread(found);
+        }
+      } catch (err) {
+        listEl.textContent = err.message;
+      }
+    }
+
+    function renderThreadList() {
+      const listEl = document.getElementById('threadsList');
+      const me = getCurrentUser();
+      if (!cachedThreads.length) {
+        listEl.textContent = 'No conversations yet.';
+        return;
+      }
+      listEl.innerHTML = cachedThreads.map((t) => {
+        const other = me && t.recruiterId && t.recruiterId._id === me.id ? t.jobseekerId : t.recruiterId;
+        const otherLabel = other ? `${other.name} (${other.role})` : 'Participant';
+        const context = [t.company, t.jobTitle].filter(Boolean).join(' · ');
+        return `
+          <button type="button" class="thread-item ${t._id === activeThreadId ? 'active' : ''}" data-thread-id="${esc(t._id)}">
+            <div><strong>${esc(otherLabel)}</strong></div>
+            <div class="job-meta">${esc(context || other?.email || '')}</div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-thread-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const thread = cachedThreads.find((t) => t._id === btn.dataset.threadId);
+          if (thread) renderActiveThread(thread);
+        });
+      });
+    }
+
+    function renderActiveThread(thread) {
+      activeThreadId = thread._id;
+      renderThreadList();
+      const me = getCurrentUser();
+      const other = me && thread.recruiterId && thread.recruiterId._id === me.id ? thread.jobseekerId : thread.recruiterId;
+      const context = [thread.company, thread.jobTitle].filter(Boolean).join(' · ');
+      document.getElementById('activeThreadHeader').innerHTML =
+        `<strong>${esc(other ? `${other.name} (${other.email})` : 'Conversation')}</strong>` +
+        (context ? ` · <span class="badge">${esc(context)}</span>` : '');
+
+      const logEl = document.getElementById('threadMessages');
+      logEl.innerHTML = (thread.messages || []).map((m) => {
+        const isMine = me && m.senderId === me.id;
+        return `
+          <div class="msg-bubble ${isMine ? 'mine' : ''}">
+            <div class="job-meta">${esc(m.senderRole)} · ${esc(new Date(m.sentAt).toLocaleString())}</div>
+            <div>${esc(m.body)}</div>
+          </div>
+        `;
+      }).join('');
+      logEl.scrollTop = logEl.scrollHeight;
+      document.getElementById('replyForm').classList.remove('hidden');
+    }
+
+    document.getElementById('newThreadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('msgFormStatus');
+      if (!getAuthToken()) {
+        statusEl.className = 'msg err';
+        statusEl.textContent = 'Please sign in before sending a message.';
+        return;
+      }
+      try {
+        const res = await fetch('/api/messages/threads', {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            recipientEmail: document.getElementById('msgRecipient').value.trim(),
+            company: document.getElementById('msgCompany').value.trim(),
+            jobTitle: document.getElementById('msgJobTitle').value.trim(),
+            body: document.getElementById('msgBody').value.trim()
+          })
+        });
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Could not start thread');
+        e.target.reset();
+        statusEl.className = 'msg ok';
+        statusEl.textContent = 'Message sent!';
+        activeThreadId = data.thread._id;
+        await loadThreads();
+      } catch (err) {
+        statusEl.className = 'msg err';
+        statusEl.textContent = err.message;
+      }
+    });
+
+    document.getElementById('replyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeThreadId || !getAuthToken()) return;
+      const bodyInput = document.getElementById('replyBody');
+      const body = bodyInput.value.trim();
+      if (!body) return;
+      try {
+        const res = await fetch(`/api/messages/threads/${encodeURIComponent(activeThreadId)}/messages`, {
+          method: 'POST',
+          headers: authHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ body })
+        });
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Reply failed');
+        bodyInput.value = '';
+        await loadThreads();
+      } catch (_) {}
+    });
+
+    // Auth
+    let authMode = 'signup';
+    const authMsg = document.getElementById('authMsg');
+    function setAuthMode(m) {
+      authMode = m;
+      document.getElementById('authTitle').textContent = m === 'signup' ? 'Create Account' : 'Log In';
+      document.getElementById('authSubmit').textContent = m === 'signup' ? 'Create Account' : 'Log In';
+      document.getElementById('authNameGroup').classList.toggle('hidden', m !== 'signup');
+      document.getElementById('authRoleGroup').classList.toggle('hidden', m !== 'signup');
+      document.getElementById('authName').required = m === 'signup';
+      authMsg.className = 'msg';
+    }
+    function refreshUserPill() {
+      const pill = document.getElementById('navUser');
+      const logoutBtn = document.getElementById('logoutBtn');
+      try {
+        const u = getCurrentUser();
+        if (u && u.name) {
+          pill.textContent = `Signed in: ${u.name} (${u.role || 'jobseeker'})`;
+          pill.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+          return;
+        }
+      } catch (_) {}
+      pill.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+    }
+    async function verifySession() {
+      if (!getAuthToken()) {
+        refreshUserPill();
+        return;
+      }
+      try {
+        const res = await fetch('/api/auth/me', { headers: authHeaders() });
+        if (res.status === 401 || res.status === 404) {
+          storage.removeItem('jobify_token');
+          storage.removeItem('jobify_user');
+        } else if (res.ok) {
+          const data = await readJsonSafe(res);
+          if (data.user) storage.setItem('jobify_user', JSON.stringify(data.user));
+        }
+      } catch (_) {}
+      refreshUserPill();
+    }
+    document.getElementById('tabSignup').addEventListener('click', () => setAuthMode('signup'));
+    document.getElementById('tabLogin').addEventListener('click', () => setAuthMode('login'));
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      storage.removeItem('jobify_token');
+      storage.removeItem('jobify_user');
+      refreshUserPill();
+      loadApps();
+      loadThreads();
+      loadCvHistory();
+    });
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = authMode === 'signup'
+        ? {
+            name: document.getElementById('authName').value.trim(),
+            email: document.getElementById('authEmail').value.trim(),
+            role: document.getElementById('authRole').value,
+            password: document.getElementById('authPassword').value
+          }
+        : {
+            email: document.getElementById('authEmail').value.trim(),
+            password: document.getElementById('authPassword').value
+          };
+      try {
+        const res = await fetch(authMode === 'signup' ? '/api/auth/register' : '/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Auth failed');
+        storage.setItem('jobify_token', data.token);
+        storage.setItem('jobify_user', JSON.stringify(data.user));
+        refreshUserPill();
+        authMsg.className = 'msg ok';
+        authMsg.textContent = 'Success! Account saved.';
+        loadApps();
+        loadCvHistory();
+      } catch (err) {
+        authMsg.className = 'msg err';
+        authMsg.textContent = err.message;
+      }
+    });
+
+    // CV progress and pipeline counts
+    function updateMeter() {
+      const n = cvMap.filter(([id]) => document.getElementById(id).value.trim()).length;
+      const pct = Math.round(n / cvMap.length * 100);
+      document.getElementById('meterText').textContent = `CV ${pct}% complete`;
+      document.getElementById('meterBar').style.width = pct + '%';
+    }
+    function updatePipe() {
+      const apps = getApps();
+      document.getElementById('pipe').innerHTML = ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected']
+        .map((s) => `<div><b>${apps.filter((a) => a.status === s).length}</b>${s}</div>`).join('');
+    }
+    document.getElementById('cvForm').addEventListener('input', updateMeter);
+    new MutationObserver(updatePipe).observe(document.getElementById('appsBody'), { childList: true });
+    document.getElementById('appsBody').addEventListener('change', updatePipe);
+
+    verifySession().then(() => loadApps());
+    loadAvailability().then(() => loadJobs(1));
+    updateMeter();
+    updatePipe();
+  </script>
+</body>
+</html>

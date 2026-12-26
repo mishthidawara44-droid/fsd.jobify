@@ -1,0 +1,23 @@
+{
+  "description": "Custom ATS sources configuration. Add or swap company entries using 'greenhouse', 'lever', or 'ashby'.",
+  "sources": [
+    {
+      "provider": "greenhouse",
+      "company": "Stripe",
+      "boardToken": "stripe",
+      "enabled": true
+    },
+    {
+      "provider": "lever",
+      "company": "Palantir",
+      "site": "palantir",
+      "enabled": true
+    },
+    {
+      "provider": "ashby",
+      "company": "Linear",
+      "organizationSlug": "linear",
+      "enabled": true
+    }
+  ]
+}
