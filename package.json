@@ -9,7 +9,7 @@
     "sync:official": "node scripts/sync-official-jobs.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": "<=18"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
