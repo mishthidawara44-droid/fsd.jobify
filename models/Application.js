@@ -24,6 +24,8 @@ const applicationSchema = new mongoose.Schema(
       type: String,
       default: () => new Date().toISOString().slice(0, 10)
     },
+    lastDate: { type: String, default: '' },
+    reminderSentOn: { type: String, default: '' },
     cvSnapshotId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'CvPerformance',

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jobify — Official ATS Job Board &amp; Career Workspace</title>
+  <title>Jobify — LinkedIn, Naukri &amp; Indeed Job Workspace</title>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme="dark"]{--bg:#140a22;--surface:rgba(62,34,90,.42);--solid:#24143a;--fg:#f6eefc;--muted:#bfaed2;--line:rgba(226,190,255,.2);--accent:#f3a6d8;--on:#2a0f2c;--shadow:transparent;--lime:#d7ff3f;--coral:#ff6b4a;--sky:#8fd8ff;color-scheme:dark}
@@ -78,6 +78,7 @@ textarea{resize:vertical}
 .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.7rem;margin-bottom:1.2rem}
 .pipe div{padding:.6rem .8rem;font-weight:500}
 .pipe b{display:block;font-size:2rem;color:var(--accent)}
+input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.7rem;border-bottom:1px dashed var(--line)}
 .auth-card{max-width:440px;margin:1rem auto}
 .msg{display:none;margin-top:.9rem;padding:.6rem;border-radius:10px;border:1px solid var(--line);color:var(--fg)}
@@ -102,7 +103,7 @@ textarea{resize:vertical}
   <header class="navbar">
     <div class="brand-wrap">
       <a class="brand" href="#home" data-nav="home">Jobify</a>
-      <span class="tagline-pill">Real roles. Zero fluff. Direct ATS links.</span>
+      <span class="tagline-pill">Search, save and never miss a last date.</span>
     </div>
 
     <nav class="nav-tabs" aria-label="Primary">
@@ -124,10 +125,10 @@ textarea{resize:vertical}
   <main class="container">
     <div class="availability-banner" role="status">
       <div>
-        <span class="status-dot" id="apiStatus">Checking job feed...</span>
-        <strong id="availabilityText" style="margin-left:0.45rem;">Loading live role availability</strong>
+        <span class="status-dot" id="reminderBadge">Reminders</span>
+        <strong id="reminderText" style="margin-left:0.45rem;">No last dates coming up</strong>
       </div>
-      <div class="tagline-pill" id="lastSyncLabel">Sources: Greenhouse · Lever · Ashby</div>
+      <div class="tagline-pill">LinkedIn · Naukri · Indeed</div>
     </div>
 
     <!-- HOME -->
@@ -136,7 +137,7 @@ textarea{resize:vertical}
         <div>
           <span class="kicker">Your career workspace</span>
           <h1>Find work that feels like <em>your future.</em></h1>
-          <p>Find open roles from direct ATS listings, tailor your CV and track every application in one tab.</p>
+          <p>Search LinkedIn, Naukri and Indeed, keep your CV ready and get reminded before applications close.</p>
           <div class="card-actions">
             <button class="primary" data-nav="jobs" type="button">Browse Jobs →</button>
             <button data-nav="cv" type="button">Build CV</button>
@@ -150,13 +151,13 @@ textarea{resize:vertical}
           <div class="ticket"><b>03 Track</b>Follow every step</div>
         </div>
       </div>
-      <div class="marquee" aria-hidden="true"><div>GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ DIRECT APPLY LINKS ✦ </div></div>
+      <div class="marquee" aria-hidden="true"><div>LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ </div></div>
       <span class="kicker">What's inside</span>
       <h2 class="section-head">Built for a <em>meaningful</em> job search.</h2>
       <div class="grid-3">
         <article class="feature-card">
-          <span class="num">01</span><h3>Live Availability</h3>
-          <p>See total active openings, company coverage, and provider counts synced from MongoDB.</p>
+          <span class="num">01</span><h3>Three Job Sites</h3>
+          <p>Type a role once and open the matching search on LinkedIn, Naukri or Indeed.</p>
           <button data-nav="jobs" type="button">Go to Jobs</button>
         </article>
         <article class="feature-card">
@@ -166,7 +167,7 @@ textarea{resize:vertical}
         </article>
         <article class="feature-card">
           <span class="num">03</span><h3>Application Pipeline</h3>
-          <p>Save jobs straight from the board and move them across Saved, Applied, Interview, and Offer.</p>
+          <p>Save jobs with their last date and move them across Saved, Applied, Interview, and Offer.</p>
           <button data-nav="applications" type="button">View Tracker</button>
         </article>
       </div>
@@ -176,54 +177,32 @@ textarea{resize:vertical}
         <li><b>Discover</b>Search openings by role, company or place.</li>
         <li><b>Shortlist</b>Save the roles that suit you.</li>
         <li><b>Tailor</b>Match your CV to the role.</li>
-        <li><b>Apply</b>Use the direct apply link.</li>
+        <li><b>Apply</b>Apply before the last date.</li>
         <li><b>Track</b>Update each stage until the offer.</li>
       </ol>
     </section>
 
     <!-- JOBS -->
     <section class="view" id="view-jobs">
-      <div class="stats">
-        <div class="stat-card">
-          <div class="stat-label">Available Jobs</div>
-          <div class="stat-value" id="totalJobs">0</div>
-          <div class="stat-sub">Active openings in feed</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Companies</div>
-          <div class="stat-value" id="totalCompanies">0</div>
-          <div class="stat-sub">Hiring organizations</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">ATS Sources</div>
-          <div class="stat-value" id="totalSources">0</div>
-          <div class="stat-sub">Greenhouse · Lever · Ashby</div>
-        </div>
-      </div>
-
-      <form class="filters" id="filterForm">
-        <input type="search" id="searchInput" placeholder="Search role, company, location..." />
-        <select id="providerFilter">
-          <option value="">All Providers</option>
-          <option value="greenhouse">Greenhouse</option>
-          <option value="lever">Lever</option>
-          <option value="ashby">Ashby</option>
-        </select>
-        <select id="companyFilter">
-          <option value="">All Companies</option>
-        </select>
+      <form class="filters" id="searchForm">
+        <input type="search" id="searchInput" placeholder="Role or skill, e.g. Data Analyst" required />
+        <input type="text" id="locationInput" placeholder="Location, e.g. Noida" />
         <button class="primary" type="submit">Search</button>
       </form>
+      <div class="grid-3" id="siteResults"></div>
 
-      <div class="jobs-list" id="jobsList">
-        <div class="panel">Loading jobs...</div>
-      </div>
-
-      <div class="pagination">
-        <button id="prevPage" type="button">Prev</button>
-        <span id="pageInfo">Page 1 of 1</span>
-        <button id="nextPage" type="button">Next</button>
-      </div>
+      <section class="panel">
+        <h2>Save a job you found</h2>
+        <p class="stat-sub">Add its last date to get a reminder.</p>
+        <form class="filters" id="saveJobForm" style="margin:0;padding:0;border:none;background:none;">
+          <input type="text" id="jobCompany" placeholder="Company" required />
+          <input type="text" id="jobRole" placeholder="Job Title" required />
+          <input type="url" id="jobUrl" placeholder="Job link" />
+          <label>Last date <input type="date" id="jobLastDate" required /></label>
+          <button class="primary" type="submit">Save</button>
+        </form>
+        <div class="msg" id="saveJobMsg"></div>
+      </section>
     </section>
 
     <!-- CV -->
@@ -260,10 +239,19 @@ textarea{resize:vertical}
             </div>
             <div class="card-actions">
               <button class="primary" type="submit">Save CV</button>
-              <button type="button" id="scoreCvBtn">Score CV &amp; Recommend</button>
+              <button type="button" id="scoreCvBtn">Score CV &amp; Find Jobs</button>
               <button type="button" id="printCvBtn">Print / Save PDF</button>
             </div>
           </form>
+          <div style="margin-top:1rem;">
+            <h3 style="margin:0 0 .4rem;">Your CV file (PDF)</h3>
+            <p class="job-meta" id="cvFileInfo">Sign in to upload your CV.</p>
+            <div class="card-actions">
+              <input type="file" id="cvFileInput" accept="application/pdf" aria-label="CV PDF" />
+              <button type="button" id="cvUploadBtn">Upload</button>
+              <button type="button" id="cvDownloadBtn" class="hidden">Download</button>
+            </div>
+          </div>
           <div id="cvAiFeedback" class="hidden" style="margin-top:1rem;">
             <hr style="border:none;border-top:1px solid var(--line);margin:0.8rem 0;" />
             <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;">
@@ -296,7 +284,7 @@ textarea{resize:vertical}
           </section>
 
           <section class="panel hidden" id="cvRecommendPanel" style="margin-top:1.3rem;">
-            <h3 style="margin-top:0;">Recommended Jobs</h3>
+            <h3 style="margin-top:0;">Search for your target role</h3>
             <div id="cvRecommendList" class="jobs-list"></div>
           </section>
         </div>
@@ -319,12 +307,14 @@ textarea{resize:vertical}
             <option value="Rejected">Rejected</option>
           </select>
           <input type="url" id="appUrl" placeholder="Job URL (optional)" />
+          <label>Last date <input type="date" id="appLastDate" /></label>
           <button class="primary" type="submit">Add</button>
         </form>
       </section>
 
       <section class="panel">
         <h2>Tracked Applications</h2>
+        <div class="card-actions"><button type="button" id="emailRemindBtn">Email my reminders</button><span class="job-meta" id="emailRemindMsg"></span></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -332,7 +322,8 @@ textarea{resize:vertical}
                 <th>Company</th>
                 <th>Role</th>
                 <th>Status</th>
-                <th>Date</th>
+                <th>Added</th>
+                <th>Last date</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -391,7 +382,7 @@ textarea{resize:vertical}
       <section class="panel">
         <h1>About Jobify</h1>
         <p class="job-meta">
-          Jobify pairs an Express + MongoDB backend (<code>/api/jobs</code>, <code>/api/jobs/stats</code>, <code>/api/auth</code>) with a single-file career workspace. When the backend is unreachable, the Jobs view automatically falls back to sample openings so you can still test search and filters.
+          Jobify opens job searches on LinkedIn, Naukri and Indeed, and keeps your saved jobs, last dates and CV in MongoDB. You apply on the job site itself.
         </p>
       </section>
     </section>
@@ -492,12 +483,6 @@ textarea{resize:vertical}
         : { ...extra };
     }
 
-    const SAMPLE_JOBS = [
-      { _id: 's1', title: 'Software Engineer - Infrastructure', company: 'Stripe', provider: 'greenhouse', location: 'Remote / US', url: 'https://stripe.com/jobs' },
-      { _id: 's2', title: 'Backend Engineer, Data Platform', company: 'Palantir', provider: 'lever', location: 'Bengaluru, India', url: 'https://www.palantir.com/careers' },
-      { _id: 's3', title: 'Full Stack Product Engineer', company: 'Linear', provider: 'ashby', location: 'Remote', url: 'https://linear.app/careers' }
-    ];
-
     // Theme
     const savedTheme = storage.getItem('jobify_theme');
     if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
@@ -509,9 +494,6 @@ textarea{resize:vertical}
     });
 
     // Navigation
-    let currentPage = 1;
-    let totalPages = 1;
-    let lastLoadedJobs = [];
     let latestCvSnapshotId = storage.getItem('jobify_cv_snapshot_id') || null;
     let activeThreadId = null;
     let cachedThreads = [];
@@ -521,151 +503,161 @@ textarea{resize:vertical}
       document.querySelectorAll('[data-nav]').forEach((el) => {
         if (el.classList.contains('nav-btn')) el.classList.toggle('active', el.dataset.nav === name);
       });
-      if (name === 'jobs') {
-        loadAvailability();
-        loadJobs(currentPage);
-      }
-      if (name === 'cv') loadCvHistory();
+      if (name === 'cv') { loadCvHistory(); loadCvFile(); }
       if (name === 'applications') loadApps();
       if (name === 'messages') loadThreads();
     }
     document.querySelectorAll('[data-nav]').forEach((el) => el.addEventListener('click', () => showView(el.dataset.nav)));
 
-    // Jobs & availability
-    async function loadAvailability() {
-      const badge = document.getElementById('apiStatus');
-      const text = document.getElementById('availabilityText');
+    // Job search on LinkedIn, Naukri, Indeed
+    async function showSiteLinks(q, location, target) {
       try {
-        const res = await fetch('/api/jobs/stats');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const res = await fetch('/api/jobs/search-links?' + new URLSearchParams({ q, location }));
         const data = await readJsonSafe(res);
-        const total = data.total ?? 0;
-        const companies = (data.byCompany || []).length;
-        const sources = (data.byProvider || []).length;
-
-        document.getElementById('totalJobs').textContent = total;
-        document.getElementById('totalCompanies').textContent = companies;
-        document.getElementById('totalSources').textContent = sources;
-
-        badge.className = 'status-dot';
-        badge.textContent = total > 0 ? 'Live Feed Active' : 'Empty DB';
-        text.textContent = total > 0
-          ? `${total} open roles available across ${companies} companies`
-          : '0 roles in MongoDB — run npm run sync:official to populate';
-
-        const companySelect = document.getElementById('companyFilter');
-        const prevValue = companySelect.value;
-        companySelect.innerHTML = '<option value="">All Companies</option>';
-        (data.byCompany || []).forEach((c) => {
-          if (c._id) {
-            const opt = document.createElement('option');
-            opt.value = c._id;
-            opt.textContent = `${c._id} (${c.count})`;
-            companySelect.appendChild(opt);
-          }
-        });
-        companySelect.value = prevValue;
-      } catch (_) {
-        badge.className = 'status-dot warn';
-        badge.textContent = 'Demo Mode';
-        text.textContent = `${SAMPLE_JOBS.length} sample openings shown (start Express + MongoDB for live sync)`;
-        document.getElementById('totalJobs').textContent = SAMPLE_JOBS.length;
-        document.getElementById('totalCompanies').textContent = 3;
-        document.getElementById('totalSources').textContent = 3;
+        if (!res.ok) throw new Error(data.error || 'Search failed');
+        target.innerHTML = data.links.map((s) => `
+          <article class="job-card">
+            <div>
+              <h3 class="job-title">${esc(s.name)}</h3>
+              <div class="job-meta">${esc(q)}${location ? ' · ' + esc(location) : ''}</div>
+            </div>
+            <a class="apply-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">Search ${esc(s.name)}</a>
+          </article>
+        `).join('');
+      } catch (err) {
+        target.innerHTML = `<div class="panel">${esc(err.message)}</div>`;
       }
     }
+    document.getElementById('searchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showSiteLinks(
+        document.getElementById('searchInput').value.trim(),
+        document.getElementById('locationInput').value.trim(),
+        document.getElementById('siteResults')
+      );
+    });
+    document.getElementById('saveJobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const rawUrl = document.getElementById('jobUrl').value.trim();
+      await createApplication({
+        company: document.getElementById('jobCompany').value.trim(),
+        role: document.getElementById('jobRole').value.trim(),
+        url: rawUrl,
+        lastDate: document.getElementById('jobLastDate').value,
+        status: 'Saved',
+        source: 'jobs-search'
+      });
+      form.reset();
+      renderApps();
+      updatePipe();
+      const msg = document.getElementById('saveJobMsg');
+      msg.className = 'msg ok';
+      msg.textContent = getAuthToken() ? 'Saved. See it under Applications.' : 'Saved in this browser. Sign in to keep it in your account.';
+    });
 
-    async function loadJobs(page = 1) {
-      currentPage = page;
-      const q = document.getElementById('searchInput').value.trim();
-      const provider = document.getElementById('providerFilter').value;
-      const company = document.getElementById('companyFilter').value;
-      const listEl = document.getElementById('jobsList');
-
-      let jobs = [];
-      let liveLoaded = false;
-
+    // Uploaded CV file
+    async function loadCvFile() {
+      const info = document.getElementById('cvFileInfo');
+      const dl = document.getElementById('cvDownloadBtn');
+      dl.classList.add('hidden');
+      if (!getAuthToken()) {
+        info.textContent = 'Sign in to upload your CV.';
+        return;
+      }
       try {
-        const params = new URLSearchParams({ page: String(page), limit: '20', q, provider, company });
-        const res = await fetch('/api/jobs?' + params.toString());
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const res = await fetch('/api/cv', { headers: authHeaders() });
         const data = await readJsonSafe(res);
-        jobs = Array.isArray(data.jobs) ? data.jobs : [];
-        totalPages = Math.max(1, data.pages || 1);
-        liveLoaded = true;
-      } catch (_) {
-        liveLoaded = false;
+        if (!res.ok) throw new Error(data.error || 'Could not load CV');
+        info.textContent = data.cv ? `${data.cv.filename} (${Math.ceil(data.cv.size / 1024)} KB)` : 'No CV uploaded yet (max 5 MB).';
+        dl.classList.toggle('hidden', !data.cv);
+      } catch (err) {
+        info.textContent = err.message;
       }
-
-      if (!liveLoaded) {
-        jobs = SAMPLE_JOBS.filter((j) => {
-          if (provider && j.provider !== provider) return false;
-          if (company && j.company.toLowerCase() !== company.toLowerCase()) return false;
-          if (q && !`${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q.toLowerCase())) return false;
-          return true;
+    }
+    document.getElementById('cvUploadBtn').addEventListener('click', async () => {
+      const info = document.getElementById('cvFileInfo');
+      const file = document.getElementById('cvFileInput').files[0];
+      if (!getAuthToken()) return showView('auth');
+      if (!file) { info.textContent = 'Choose a PDF first.'; return; }
+      if (file.size > 5 * 1024 * 1024) { info.textContent = 'The file is over 5 MB.'; return; }
+      try {
+        const res = await fetch('/api/cv?filename=' + encodeURIComponent(file.name), {
+          method: 'PUT',
+          headers: authHeaders({ 'Content-Type': 'application/pdf' }),
+          body: file
         });
-        totalPages = 1;
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Upload failed');
+        loadCvFile();
+      } catch (err) {
+        info.textContent = err.message;
       }
-
-      if (!jobs.length) {
-        lastLoadedJobs = [];
-        listEl.innerHTML = '<div class="panel">No matching open roles right now.</div>';
-      } else {
-        lastLoadedJobs = jobs;
-        listEl.innerHTML = jobs.map((j) => {
-          const href = safeUrl(j.url);
-          return `
-            <article class="job-card">
-              <div>
-                <h3 class="job-title">${esc(j.title)}</h3>
-                <div class="job-meta">
-                  <span class="badge open">Available</span>
-                  <span class="badge">${esc(j.provider)}</span>
-                  <strong>${esc(j.company)}</strong>${j.location ? ' · ' + esc(j.location) : ''}
-                </div>
-              </div>
-              <div class="card-actions">
-                <button type="button" data-msg-job='${esc(JSON.stringify({ company: j.company, jobTitle: j.title }))}'>Message</button>
-                <button type="button" data-save-job='${esc(JSON.stringify({ company: j.company, role: j.title, url: href }))}'>Save</button>
-                <a class="apply-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Apply</a>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        listEl.querySelectorAll('[data-msg-job]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const payload = JSON.parse(btn.dataset.msgJob);
-            document.getElementById('msgCompany').value = payload.company || '';
-            document.getElementById('msgJobTitle').value = payload.jobTitle || '';
-            showView('messages');
-          });
-        });
-
-        listEl.querySelectorAll('[data-save-job]').forEach((btn) => {
-          btn.addEventListener('click', async () => {
-            const payload = JSON.parse(btn.dataset.saveJob);
-            await createApplication({
-              company: payload.company,
-              role: payload.role,
-              url: safeUrl(payload.url),
-              status: 'Saved',
-              source: 'jobs-board'
-            });
-            btn.textContent = 'Saved';
-            btn.disabled = true;
-          });
-        });
-      }
-
-      document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
-      document.getElementById('prevPage').disabled = currentPage <= 1;
-      document.getElementById('nextPage').disabled = currentPage >= totalPages;
+    });
+    document.getElementById('cvDownloadBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/cv/file', { headers: authHeaders() });
+      if (!res.ok) return;
+      downloadBlob(await res.blob(), 'my-cv.pdf');
+    });
+    function downloadBlob(blob, name) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }
 
-    document.getElementById('filterForm').addEventListener('submit', (e) => { e.preventDefault(); loadJobs(1); });
-    document.getElementById('prevPage').addEventListener('click', () => currentPage > 1 && loadJobs(currentPage - 1));
-    document.getElementById('nextPage').addEventListener('click', () => currentPage < totalPages && loadJobs(currentPage + 1));
+    // Last-date reminders
+    function daysLeft(lastDate) {
+      if (!lastDate) return null;
+      const today = new Date().toLocaleDateString('en-CA');
+      return Math.round((Date.parse(lastDate) - Date.parse(today)) / 86400000);
+    }
+    function dueLabel(n) {
+      if (n < 0) return 'Closed';
+      if (n === 0) return 'Last day today';
+      return `${n} day${n === 1 ? '' : 's'} left`;
+    }
+    function updateReminders() {
+      const due = getApps()
+        .filter((a) => a.status === 'Saved' && a.lastDate && daysLeft(a.lastDate) >= 0 && daysLeft(a.lastDate) <= 3)
+        .sort((a, b) => a.lastDate.localeCompare(b.lastDate));
+      document.getElementById('reminderBadge').className = due.length ? 'status-dot warn' : 'status-dot';
+      document.getElementById('reminderText').textContent = due.length
+        ? `Apply soon: ${due.map((a) => `${a.company} (${dueLabel(daysLeft(a.lastDate)).toLowerCase()})`).join(', ')}`
+        : 'No last dates coming up';
+    }
+    // Calendar file with alerts 1 day before and on the morning of the last date
+    function downloadIcs(a) {
+      const text = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\r?\n/g, '\\n');
+      const day = a.lastDate.replace(/-/g, '');
+      const next = new Date(Date.parse(a.lastDate) + 86400000).toISOString().slice(0, 10).replace(/-/g, '');
+      const alarm = (trigger) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Apply for this job', `TRIGGER:${trigger}`, 'END:VALARM'];
+      const lines = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Jobify//EN', 'BEGIN:VEVENT',
+        `UID:${a._id || Date.now()}@jobify`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
+        `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${next}`,
+        `SUMMARY:${text(`Last date to apply: ${a.role} at ${a.company}`)}`,
+        `DESCRIPTION:${text(`Attach your CV. ${a.url || ''}`)}`,
+        ...alarm('-P1D'), ...alarm('PT9H'),
+        'END:VEVENT', 'END:VCALENDAR'
+      ];
+      downloadBlob(new Blob([lines.join('\r\n')], { type: 'text/calendar' }), 'apply-reminder.ics');
+    }
+    document.getElementById('emailRemindBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('emailRemindMsg');
+      if (!getAuthToken()) { msg.textContent = 'Sign in first.'; return; }
+      msg.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/applications/remind-now', { method: 'POST', headers: authHeaders() });
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Could not send');
+        msg.textContent = data.sent ? `Sent ${data.jobs} reminder(s) to your email.` : 'Nothing new to send today.';
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
 
     // CV Builder & AI CV Tracker
     const cvMap = [
@@ -790,75 +782,9 @@ textarea{resize:vertical}
         renderCvSnapshot(snap);
         await loadCvHistory();
 
-        const recRes = await fetch('/api/ai/recommend-jobs', {
-          method: 'POST',
-          headers: authHeaders({ 'Content-Type': 'application/json' }),
-          body: JSON.stringify({ cv, jobs: lastLoadedJobs.length ? lastLoadedJobs : SAMPLE_JOBS })
-        });
-        const recData = await readJsonSafe(recRes);
-        if (recRes.ok && Array.isArray(recData.recommendations)) {
-          const panel = document.getElementById('cvRecommendPanel');
-          const list = document.getElementById('cvRecommendList');
-          panel.classList.remove('hidden');
-          list.innerHTML = recData.recommendations.slice(0, 6).map((j) => {
-            const href = safeUrl(j.url);
-            const payload = esc(JSON.stringify({
-              company: j.company,
-              role: j.title,
-              url: href,
-              cvSnapshotId: latestCvSnapshotId,
-              matchScore: j.matchScore
-            }));
-            return `
-              <article class="job-card">
-                <div>
-                  <h4 class="job-title" style="font-size:1.05rem;">${esc(j.title)}</h4>
-                  <div class="job-meta">
-                    <span class="badge open">${esc(j.matchScore)}% Match</span>
-                    <strong>${esc(j.company)}</strong>${j.location ? ' · ' + esc(j.location) : ''}
-                  </div>
-                  <div class="job-meta" style="margin-top:.25rem;">${esc(j.reason || '')}</div>
-                </div>
-                <div class="card-actions">
-                  <button type="button" data-rec-save='${payload}'>Save</button>
-                  <a class="apply-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer" data-rec-apply='${payload}'>Apply</a>
-                </div>
-              </article>
-            `;
-          }).join('');
-
-          list.querySelectorAll('[data-rec-save]').forEach((saveBtn) => {
-            saveBtn.addEventListener('click', async () => {
-              const p = JSON.parse(saveBtn.dataset.recSave);
-              await createApplication({
-                company: p.company,
-                role: p.role,
-                url: p.url,
-                status: 'Saved',
-                cvSnapshotId: p.cvSnapshotId,
-                matchScore: p.matchScore,
-                source: 'ai-recommend'
-              });
-              saveBtn.textContent = 'Saved';
-              saveBtn.disabled = true;
-            });
-          });
-
-          list.querySelectorAll('[data-rec-apply]').forEach((applyLink) => {
-            applyLink.addEventListener('click', async () => {
-              const p = JSON.parse(applyLink.dataset.recApply);
-              await createApplication({
-                company: p.company,
-                role: p.role,
-                url: p.url,
-                status: 'Applied',
-                cvSnapshotId: p.cvSnapshotId,
-                matchScore: p.matchScore,
-                source: 'ai-recommend'
-              });
-              await loadCvHistory();
-            });
-          });
+        if (cv.targetRole) {
+          document.getElementById('cvRecommendPanel').classList.remove('hidden');
+          await showSiteLinks(cv.targetRole, '', document.getElementById('cvRecommendList'));
         }
       } catch (err) {
         const box = document.getElementById('cvAiFeedback');
@@ -867,7 +793,7 @@ textarea{resize:vertical}
         document.getElementById('cvBreakdownText').textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Score CV & Recommend';
+        btn.textContent = 'Score CV & Find Jobs';
       }
     });
 
@@ -898,8 +824,9 @@ textarea{resize:vertical}
         role: payload.role,
         status: payload.status || 'Saved',
         url: payload.url ? safeUrl(payload.url) : '',
-        date: payload.date || new Date().toISOString().slice(0, 10),
+        date: payload.date || new Date().toLocaleDateString('en-CA'),
         cvSnapshotId: payload.cvSnapshotId || latestCvSnapshotId || null,
+        lastDate: payload.lastDate || '',
         matchScore: payload.matchScore ?? null,
         source: payload.source || 'manual'
       };
@@ -932,7 +859,8 @@ textarea{resize:vertical}
       const apps = getApps();
       const body = document.getElementById('appsBody');
       if (!apps.length) {
-        body.innerHTML = '<tr><td colspan="5" class="job-meta">No applications yet.</td></tr>';
+        updateReminders();
+        body.innerHTML = '<tr><td colspan="6" class="job-meta">No applications yet.</td></tr>';
         return;
       }
       body.innerHTML = apps.map((a, i) => {
@@ -950,10 +878,37 @@ textarea{resize:vertical}
               </select>
             </td>
             <td>${esc(a.date)}</td>
+            <td>
+              <input type="date" data-last-idx="${i}" value="${esc(a.lastDate || '')}" aria-label="Last date" />
+              ${a.lastDate ? `<div class="${daysLeft(a.lastDate) <= 3 ? 'due' : 'job-meta'}">${esc(dueLabel(daysLeft(a.lastDate)))}</div>
+              <button type="button" data-ics-idx="${i}">Add to calendar</button>` : ''}
+            </td>
             <td><button class="danger" data-del-idx="${i}" type="button">Delete</button></td>
           </tr>
         `;
       }).join('');
+
+      updateReminders();
+      body.querySelectorAll('[data-ics-idx]').forEach((el) => el.addEventListener('click', () => {
+        downloadIcs(getApps()[Number(el.dataset.icsIdx)]);
+      }));
+      body.querySelectorAll('[data-last-idx]').forEach((el) => el.addEventListener('change', async () => {
+        const list = getApps();
+        const item = list[Number(el.dataset.lastIdx)];
+        if (!item) return;
+        item.lastDate = el.value;
+        saveApps(list);
+        renderApps();
+        if (getAuthToken() && item._id) {
+          try {
+            await fetch(`/api/applications/${encodeURIComponent(item._id)}`, {
+              method: 'PATCH',
+              headers: authHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ lastDate: item.lastDate })
+            });
+          } catch (_) {}
+        }
+      }));
 
       body.querySelectorAll('[data-status-idx]').forEach((el) => el.addEventListener('change', async () => {
         const list = getApps();
@@ -1005,8 +960,9 @@ textarea{resize:vertical}
         company: document.getElementById('appCompany').value.trim(),
         role: document.getElementById('appRole').value.trim(),
         status: document.getElementById('appStatus').value,
+        lastDate: document.getElementById('appLastDate').value,
         url: rawUrl ? safeUrl(rawUrl) : '',
-        date: new Date().toISOString().slice(0, 10),
+        date: new Date().toLocaleDateString('en-CA'),
         source: 'manual'
       });
       e.target.reset();
@@ -1193,6 +1149,7 @@ textarea{resize:vertical}
       loadApps();
       loadThreads();
       loadCvHistory();
+      loadCvFile();
     });
     document.getElementById('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1222,6 +1179,7 @@ textarea{resize:vertical}
         authMsg.textContent = 'Success! Account saved.';
         loadApps();
         loadCvHistory();
+        loadCvFile();
       } catch (err) {
         authMsg.className = 'msg err';
         authMsg.textContent = err.message;
@@ -1236,6 +1194,7 @@ textarea{resize:vertical}
       document.getElementById('meterBar').style.width = pct + '%';
     }
     function updatePipe() {
+      updateReminders();
       const apps = getApps();
       document.getElementById('pipe').innerHTML = ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected']
         .map((s) => `<div><b>${apps.filter((a) => a.status === s).length}</b>${s}</div>`).join('');
@@ -1245,7 +1204,6 @@ textarea{resize:vertical}
     document.getElementById('appsBody').addEventListener('change', updatePipe);
 
     verifySession().then(() => loadApps());
-    loadAvailability().then(() => loadJobs(1));
     updateMeter();
     updatePipe();
   </script>

@@ -4,6 +4,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Application = require('../models/Application');
 const { requireAuth } = require('../middleware/auth');
+const { sendReminders, emailEnabled } = require('../services/reminders');
 
 const router = express.Router();
 const ALLOWED_STATUSES = Application.APPLICATION_STATUSES || [
@@ -15,6 +16,25 @@ const ALLOWED_STATUSES = Application.APPLICATION_STATUSES || [
 ];
 
 router.use(requireAuth);
+
+// '' (no deadline) or a real YYYY-MM-DD date
+function isValidLastDate(value) {
+  if (value === '') return true;
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+// POST /api/applications/remind-now
+router.post('/remind-now', async (req, res) => {
+  try {
+    if (!emailEnabled()) {
+      return res.status(400).json({ error: 'Email is not set up. Add SMTP settings to .env.' });
+    }
+    return res.json(await sendReminders(req.user.id));
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+});
 
 // GET /api/applications
 router.get('/', async (req, res) => {
@@ -37,6 +57,11 @@ router.post('/', async (req, res) => {
     const url = String(req.body?.url || '').trim();
     const date = String(req.body?.date || new Date().toISOString().slice(0, 10)).trim();
     const source = String(req.body?.source || 'manual').trim();
+
+    const lastDate = String(req.body?.lastDate || '').trim();
+    if (!isValidLastDate(lastDate)) {
+      return res.status(400).json({ error: 'Invalid last date' });
+    }
 
     if (!company || !role) {
       return res.status(400).json({ error: 'Company and role are required' });
@@ -69,6 +94,7 @@ router.post('/', async (req, res) => {
       status,
       url,
       date,
+      lastDate,
       cvSnapshotId,
       matchScore,
       source
@@ -100,6 +126,15 @@ router.patch('/:id', async (req, res) => {
     if (req.body?.role !== undefined) updates.role = String(req.body.role).trim();
     if (req.body?.url !== undefined) updates.url = String(req.body.url).trim();
     if (req.body?.date !== undefined) updates.date = String(req.body.date).trim();
+
+    if (req.body?.lastDate !== undefined) {
+      const lastDate = String(req.body.lastDate).trim();
+      if (!isValidLastDate(lastDate)) {
+        return res.status(400).json({ error: 'Invalid last date' });
+      }
+      updates.lastDate = lastDate;
+      updates.reminderSentOn = '';
+    }
 
     const application = await Application.findOneAndUpdate(
       { _id: id, userId: req.user.id },

@@ -3,7 +3,6 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const CvPerformance = require('../models/CvPerformance');
-const Job = require('../models/Job');
 const { requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
@@ -157,43 +156,6 @@ async function callLlmJson(systemPrompt, userPrompt) {
   }
 }
 
-function heuristicRankJobs(cv, jobs) {
-  const cvTokens = new Set(tokenize(`${cv.targetRole} ${cv.skills} ${cv.summary} ${cv.experience}`));
-  const roleTokens = tokenize(cv.targetRole);
-  const skillTokens = cv.skills
-    .split(/[,;\n|]+/)
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-
-  return jobs
-    .map((job) => {
-      const jobText = `${job.title || ''} ${job.company || ''} ${job.department || ''} ${job.location || ''}`.toLowerCase();
-      const jobTokens = Array.from(new Set(tokenize(jobText)));
-
-      const roleHits = roleTokens.filter((t) => jobText.includes(t));
-      const skillHits = skillTokens.filter((s) => jobText.includes(s));
-      const tokenOverlap = jobTokens.filter((t) => cvTokens.has(t));
-
-      let score = 32;
-      if (roleTokens.length) score += Math.min(35, (roleHits.length / roleTokens.length) * 35);
-      if (skillTokens.length) score += Math.min(20, skillHits.length * 8);
-      score += Math.min(13, tokenOverlap.length * 4);
-      const matchScore = clampScore(score);
-
-      const matchedTerms = Array.from(new Set([...roleHits, ...skillHits, ...tokenOverlap])).slice(0, 3);
-      const reason = matchedTerms.length
-        ? `Matches your profile on ${matchedTerms.join(', ')}.`
-        : `General fit for ${cv.targetRole || 'your background'} at ${job.company || 'this company'}.`;
-
-      return {
-        ...job,
-        matchScore,
-        reason
-      };
-    })
-    .sort((a, b) => b.matchScore - a.matchScore);
-}
-
 // POST /api/ai/cv-evaluate
 router.post('/cv-evaluate', async (req, res) => {
   try {
@@ -255,70 +217,6 @@ router.get('/cv-history', async (req, res) => {
       .limit(15)
       .lean();
     return res.json({ snapshots });
-  } catch (err) {
-    return res.status(500).json({ error: err.message });
-  }
-});
-
-// POST /api/ai/recommend-jobs
-router.post('/recommend-jobs', async (req, res) => {
-  try {
-    const cv = normalizeCv(req.body?.cv || {});
-    let jobs = Array.isArray(req.body?.jobs) ? req.body.jobs : [];
-
-    if (!jobs.length) {
-      jobs = await Job.find({}).sort({ updatedAt: -1 }).limit(30).lean();
-    }
-
-    if (!jobs.length) {
-      return res.json({ recommendations: [] });
-    }
-
-    const compactJobs = jobs.slice(0, 25).map((j, idx) => ({
-      idx,
-      _id: j._id,
-      title: j.title,
-      company: j.company,
-      provider: j.provider,
-      location: j.location,
-      department: j.department,
-      url: j.url
-    }));
-
-    const llmResult = await callLlmJson(
-      'Rank the provided jobs for the candidate CV. Return strict JSON: { "rankings": [ { "idx": number, "matchScore": 0-100, "reason": "one concise sentence" } ] }.',
-      JSON.stringify({
-        cv,
-        jobs: compactJobs.map((j) => ({
-          idx: j.idx,
-          title: j.title,
-          company: j.company,
-          location: j.location,
-          department: j.department
-        }))
-      })
-    );
-
-    let recommendations;
-    if (llmResult && Array.isArray(llmResult.rankings) && llmResult.rankings.length) {
-      const byIdx = new Map();
-      llmResult.rankings.forEach((r) => {
-        if (typeof r.idx === 'number' && compactJobs[r.idx]) {
-          byIdx.set(r.idx, {
-            ...compactJobs[r.idx],
-            matchScore: clampScore(r.matchScore),
-            reason: String(r.reason || 'Relevant to your profile.').trim()
-          });
-        }
-      });
-      recommendations = compactJobs
-        .map((j) => byIdx.get(j.idx) || heuristicRankJobs(cv, [j])[0])
-        .sort((a, b) => b.matchScore - a.matchScore);
-    } else {
-      recommendations = heuristicRankJobs(cv, compactJobs);
-    }
-
-    return res.json({ recommendations });
   } catch (err) {
     return res.status(500).json({ error: err.message });
   }
