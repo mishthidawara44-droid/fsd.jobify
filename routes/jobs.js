@@ -3,7 +3,21 @@
 const express = require('express');
 const { JOB_SITES } = require('../config/job-sites');
 
+const { getListings } = require('../services/listings');
+
 const router = express.Router();
+
+// GET /api/jobs/listings?q=analyst&location=Bangalore
+router.get('/listings', async (req, res) => {
+  try {
+    const q = String(req.query.q || '').trim().slice(0, 100);
+    const location = String(req.query.location || '').trim().slice(0, 100);
+    const jobs = await getListings(q, location);
+    res.json({ total: jobs.length, jobs: jobs.slice(0, 60) });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 
 // GET /api/jobs/search-links?q=data+analyst&location=Noida
 router.get('/search-links', (req, res) => {

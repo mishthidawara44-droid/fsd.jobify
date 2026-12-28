@@ -185,10 +185,13 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
     <!-- JOBS -->
     <section class="view" id="view-jobs">
       <form class="filters" id="searchForm">
-        <input type="search" id="searchInput" placeholder="Role or skill, e.g. Data Analyst" required />
+        <input type="search" id="searchInput" placeholder="Role or skill, e.g. Data Analyst" />
         <input type="text" id="locationInput" placeholder="Location, e.g. Noida" />
         <button class="primary" type="submit">Search</button>
       </form>
+      <p class="job-meta" id="listingStatus" role="status"></p>
+      <div class="grid-3" id="listingResults"></div>
+      <h2 id="siteHeading" class="hidden">More on LinkedIn, Naukri and Indeed</h2>
       <div class="grid-3" id="siteResults"></div>
 
       <section class="panel">
@@ -382,7 +385,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
       <section class="panel">
         <h1>About Jobify</h1>
         <p class="job-meta">
-          Jobify opens job searches on LinkedIn, Naukri and Indeed, and keeps your saved jobs, last dates and CV in MongoDB. You apply on the job site itself.
+          Jobify lists openings on the Jobs page, links to searches on LinkedIn, Naukri and Indeed, and keeps your saved jobs, last dates and CV in MongoDB. You apply on the job site itself.
         </p>
       </section>
     </section>
@@ -503,6 +506,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
       document.querySelectorAll('[data-nav]').forEach((el) => {
         if (el.classList.contains('nav-btn')) el.classList.toggle('active', el.dataset.nav === name);
       });
+      if (name === 'jobs' && !listings.length) loadListings();
       if (name === 'cv') { loadCvHistory(); loadCvFile(); }
       if (name === 'applications') loadApps();
       if (name === 'messages') loadThreads();
@@ -530,11 +534,62 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
     }
     document.getElementById('searchForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      showSiteLinks(
-        document.getElementById('searchInput').value.trim(),
-        document.getElementById('locationInput').value.trim(),
-        document.getElementById('siteResults')
-      );
+      const q = document.getElementById('searchInput').value.trim();
+      const location = document.getElementById('locationInput').value.trim();
+      loadListings(q, location);
+      document.getElementById('siteHeading').classList.toggle('hidden', !q);
+      if (q) showSiteLinks(q, location, document.getElementById('siteResults'));
+      else document.getElementById('siteResults').innerHTML = '';
+    });
+
+    // Live job listings shown on the site
+    let listings = [];
+    let listingRequest = 0;
+    async function loadListings(q = '', location = '') {
+      const status = document.getElementById('listingStatus');
+      const box = document.getElementById('listingResults');
+      const request = ++listingRequest;
+      status.textContent = 'Loading jobs...';
+      try {
+        const res = await fetch('/api/jobs/listings?' + new URLSearchParams({ q, location }));
+        const data = await readJsonSafe(res);
+        if (!res.ok) throw new Error(data.error || 'Could not load jobs');
+        if (request !== listingRequest) return;
+        listings = data.jobs;
+        status.textContent = data.total
+          ? `Showing ${listings.length} of ${data.total} openings`
+          : 'No matching openings here. Try a shorter search.';
+        box.innerHTML = listings.map((j, i) => `
+          <article class="job-card">
+            <div>
+              <h3 class="job-title">${esc(j.title)}</h3>
+              <div class="job-meta">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
+              <div class="job-meta">via ${esc(j.via)}</div>
+            </div>
+            <div class="card-actions">
+              <a class="apply-link" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">Apply</a>
+              <button type="button" data-save-idx="${i}">Save</button>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        if (request !== listingRequest) return;
+        box.innerHTML = '';
+        status.textContent = err.message;
+      }
+    }
+    document.getElementById('listingResults').addEventListener('click', async (e) => {
+      const button = e.target.closest('[data-save-idx]');
+      const job = button && listings[Number(button.dataset.saveIdx)];
+      if (!job) return;
+      button.disabled = true;
+      await createApplication({
+        company: job.company, role: job.title, url: job.url,
+        lastDate: '', status: 'Saved', source: 'jobs-search'
+      });
+      button.textContent = 'Saved';
+      renderApps();
+      updatePipe();
     });
     document.getElementById('saveJobForm').addEventListener('submit', async (e) => {
       e.preventDefault();

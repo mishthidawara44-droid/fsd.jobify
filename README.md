@@ -17,3 +17,7 @@ Needs Node.js 20.19 or newer.
 
 ## Note
 LinkedIn, Naukri and Indeed have no public job-search API, so Jobify opens their search pages. You apply on those sites.
+
+
+## Job listings
+The Jobs page shows openings from the company boards in `config/job-boards.js`. Set `JSEARCH_API_KEY` to add results gathered from LinkedIn, Indeed and other sites when searching.
