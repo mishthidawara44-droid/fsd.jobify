@@ -1,7 +1,7 @@
 {
   "name": "jobify-fullstack",
   "version": "1.0.0",
-  "description": "Jobify: LinkedIn, Naukri and Indeed job search with CV and last-date reminders",
+  "description": "Jobify: Greenhouse, Lever and Ashby job board with CV and last-date reminders",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

@@ -15,12 +15,18 @@ async function fetchBoard({ provider, company, id }) {
   if (provider === 'greenhouse') {
     const data = await getJson(`https://boards-api.greenhouse.io/v1/boards/${id}/jobs`);
     return (data.jobs || []).map((j) => ({
-      company, title: j.title || '', location: j.location?.name || '', url: j.absolute_url || '', via: 'Company site'
+      company, provider, title: j.title || '', location: j.location?.name || '', url: j.absolute_url || '', via: 'Greenhouse'
+    }));
+  }
+  if (provider === 'ashby') {
+    const data = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${id}`);
+    return (data.jobs || []).map((j) => ({
+      company, provider, title: j.title || '', location: j.location || '', url: j.jobUrl || j.applyUrl || '', via: 'Ashby'
     }));
   }
   const data = await getJson(`https://api.lever.co/v0/postings/${id}?mode=json`);
   return (Array.isArray(data) ? data : []).map((j) => ({
-    company, title: j.text || '', location: j.categories?.location || '', url: j.hostedUrl || '', via: 'Company site'
+    company, provider, title: j.text || '', location: j.categories?.location || '', url: j.hostedUrl || j.applyUrl || '', via: 'Lever'
   }));
 }
 
@@ -34,59 +40,27 @@ async function boardJobs() {
     if (r.status === 'rejected') console.error(`Job board ${BOARDS[i].company} failed: ${r.reason.message}`);
   });
   const jobs = results.flatMap((r) => (r.status === 'fulfilled' ? r.value : []))
-    .filter((j) => j.title && j.url)
-    .sort((a, b) => INDIA.test(b.location) - INDIA.test(a.location));
+    .filter((j) => j.title && j.url);
   if (jobs.length) boardCache = { at: Date.now(), jobs };
   return jobs;
 }
 
-// JSearch (OpenWeb Ninja): listings gathered from LinkedIn, Indeed and other sites.
-// The free plan has 200 requests a month, so results are cached and calls are capped per day.
-const searchCache = new Map();
-let usage = { day: '', count: 0 };
-const DAILY_LIMIT = 6;
-
-async function aggregatorJobs(q, location) {
-  if (!process.env.JSEARCH_API_KEY || !q) return [];
-  const key = `${q}|${location}`.toLowerCase();
-  const hit = searchCache.get(key);
-  if (hit && Date.now() - hit.at < 12 * HOUR) return hit.jobs;
-
-  const day = new Date().toISOString().slice(0, 10);
-  if (usage.day !== day) usage = { day, count: 0 };
-  if (usage.count >= DAILY_LIMIT) return [];
-  usage.count += 1;
-
-  const params = new URLSearchParams({ query: `${q} jobs in ${location || 'India'}`, country: 'in' });
-  const body = await getJson(`https://api.openwebninja.com/jsearch/search-v2?${params}`, {
-    'x-api-key': process.env.JSEARCH_API_KEY
-  });
-  const list = Array.isArray(body.data) ? body.data : body.data?.jobs || [];
-  const jobs = list.map((j) => ({
-    company: j.employer_name || '',
-    title: j.job_title || '',
-    location: j.job_location || j.job_city || '',
-    url: j.job_apply_link || '',
-    via: j.job_publisher || 'Web'
-  })).filter((j) => j.title && j.url);
-
-  if (searchCache.size > 100) searchCache.clear();
-  searchCache.set(key, { at: Date.now(), jobs });
-  return jobs;
+// Takes one job from each company in turn, so no single company fills the first page.
+function mix(jobs) {
+  const seen = {};
+  return jobs
+    .map((j) => ({ j, turn: (seen[j.company] = (seen[j.company] || 0) + 1) }))
+    .sort((a, b) => INDIA.test(b.j.location) - INDIA.test(a.j.location) || a.turn - b.turn)
+    .map((x) => x.j);
 }
 
-async function getListings(q, location) {
+async function getListings(q, location, provider) {
   const has = (text, part) => text.toLowerCase().includes(part.toLowerCase());
-  const [fromSearch, fromBoards] = await Promise.all([
-    aggregatorJobs(q, location).catch((err) => {
-      console.error(`JSearch failed: ${err.message}`);
-      return [];
-    }),
-    boardJobs()
-  ]);
-  const matching = fromBoards.filter((j) =>
-    (!q || has(`${j.title} ${j.company}`, q)) && (!location || has(j.location, location)));
-  return [...fromSearch, ...matching];
+  const jobs = await boardJobs();
+  return mix(jobs.filter((j) =>
+    (!q || has(`${j.title} ${j.company}`, q)) &&
+    (!location || has(j.location, location)) &&
+    (!provider || j.provider === provider)));
 }
 
 module.exports = { getListings };

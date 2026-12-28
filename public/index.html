@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jobify — LinkedIn, Naukri &amp; Indeed Job Workspace</title>
+  <title>Jobify — Greenhouse, Lever &amp; Ashby Job Board</title>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme="dark"]{--bg:#140a22;--surface:rgba(62,34,90,.42);--solid:#24143a;--fg:#f6eefc;--muted:#bfaed2;--line:rgba(226,190,255,.2);--accent:#f3a6d8;--on:#2a0f2c;--shadow:transparent;--lime:#d7ff3f;--coral:#ff6b4a;--sky:#8fd8ff;color-scheme:dark}
@@ -88,9 +88,6 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 .banner .pic{max-width:260px}
 .avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#f9c3e6,#8b4fc0);color:#2a0f2c;font-weight:500;font-size:1.3rem;margin-bottom:.6rem}
 .job-card{flex-direction:column;align-items:flex-start;justify-content:space-between}
-.apply-on{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem;color:var(--muted)}
-.apply-on a{color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:.15rem .7rem;text-decoration:none}
-.apply-on a:hover{border-color:var(--accent);color:var(--accent)}
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.7rem;border-bottom:1px dashed var(--line)}
 .auth-card{max-width:440px;margin:1rem auto}
 .msg{display:none;margin-top:.9rem;padding:.6rem;border-radius:10px;border:1px solid var(--line);color:var(--fg)}
@@ -140,7 +137,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
         <span class="status-dot" id="reminderBadge">Reminders</span>
         <strong id="reminderText" style="margin-left:0.45rem;">No last dates coming up</strong>
       </div>
-      <div class="tagline-pill">LinkedIn · Naukri · Indeed</div>
+      <div class="tagline-pill">Greenhouse · Lever · Ashby</div>
     </div>
 
     <!-- HOME -->
@@ -149,7 +146,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
         <div>
           <span class="kicker">Your career workspace</span>
           <h1>Find work that feels like <em>your future.</em></h1>
-          <p>Search LinkedIn, Naukri and Indeed, keep your CV ready and get reminded before applications close.</p>
+          <p>Browse openings from Greenhouse, Lever and Ashby, keep your CV ready and get reminded before applications close.</p>
           <div class="card-actions">
             <button class="primary" data-nav="jobs" type="button">Browse Jobs →</button>
             <button data-nav="cv" type="button">Build CV</button>
@@ -163,14 +160,14 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
           <div class="ticket"><b>03 Track</b>Follow every step</div>
         </div>
       </div>
-      <div class="marquee" aria-hidden="true"><div>LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ </div></div>
+      <div class="marquee" aria-hidden="true"><div>GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ GREENHOUSE ✦ LEVER ✦ ASHBY ✦ LAST DATE REMINDERS ✦ </div></div>
       <span class="kicker">What's inside</span>
       <h2 class="section-head">Built for a <em>meaningful</em> job search.</h2>
       <div class="grid-3">
         <article class="feature-card">
           <img class="pic" src="img/search.svg" alt="Searching for jobs" width="400" height="240" />
-          <span class="num">01</span><h3>Three Job Sites</h3>
-          <p>Type a role once and open the matching search on LinkedIn, Naukri or Indeed.</p>
+          <span class="num">01</span><h3>Direct Apply Links</h3>
+          <p>Every listing opens the job's own application page on Greenhouse, Lever or Ashby.</p>
           <button data-nav="jobs" type="button">Go to Jobs</button>
         </article>
         <article class="feature-card">
@@ -204,16 +201,21 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 
     <!-- JOBS -->
     <section class="view" id="view-jobs">
-      <div class="panel banner"><div><h2>Find your next role</h2><p>Apply on the company page, or look it up on LinkedIn, Indeed or Naukri.</p></div><img class="pic" src="img/laptop.svg" alt="A student applying on a laptop" width="400" height="240" /></div>
+      <div class="panel banner"><div><h2>Find your next role</h2><p>Every Apply button opens the job's own application page.</p></div><img class="pic" src="img/laptop.svg" alt="A student applying on a laptop" width="400" height="240" /></div>
       <form class="filters" id="searchForm">
         <input type="search" id="searchInput" placeholder="Role or skill, e.g. Data Analyst" />
         <input type="text" id="locationInput" placeholder="Location, e.g. Noida" />
+        <select id="providerFilter" aria-label="Source">
+          <option value="">All sources</option>
+          <option value="greenhouse">Greenhouse</option>
+          <option value="lever">Lever</option>
+          <option value="ashby">Ashby</option>
+        </select>
         <button class="primary" type="submit">Search</button>
       </form>
       <p class="job-meta" id="listingStatus" role="status"></p>
       <div class="grid-3" id="listingResults"></div>
-      <h2 id="siteHeading" class="hidden">More on LinkedIn, Naukri and Indeed</h2>
-      <div class="grid-3" id="siteResults"></div>
+      <div class="pagination"><button type="button" id="moreJobsBtn" class="hidden">Show more jobs</button></div>
 
       <section class="panel">
         <h2>Save a job you found</h2>
@@ -309,7 +311,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
           </section>
 
           <section class="panel hidden" id="cvRecommendPanel" style="margin-top:1.3rem;">
-            <h3 style="margin-top:0;">Search for your target role</h3>
+            <h3 style="margin-top:0;">Openings for your target role</h3>
             <div id="cvRecommendList" class="jobs-list"></div>
           </section>
         </div>
@@ -408,7 +410,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
       <section class="panel">
         <h1>About Jobify</h1>
         <p class="job-meta">
-          Jobify lists openings on the Jobs page, links to searches on LinkedIn, Naukri and Indeed, and keeps your saved jobs, last dates and CV in MongoDB. You apply on the job site itself.
+          Jobify lists openings from Greenhouse, Lever and Ashby job boards, and keeps your saved jobs, last dates and CV in MongoDB. You apply on the job site itself.
         </p>
       </section>
     </section>
@@ -536,49 +538,36 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
     }
     document.querySelectorAll('[data-nav]').forEach((el) => el.addEventListener('click', () => showView(el.dataset.nav)));
 
-    // Job search on LinkedIn, Naukri, Indeed
-    async function showSiteLinks(q, location, target) {
-      try {
-        const res = await fetch('/api/jobs/search-links?' + new URLSearchParams({ q, location }));
-        const data = await readJsonSafe(res);
-        if (!res.ok) throw new Error(data.error || 'Search failed');
-        target.innerHTML = data.links.map((s) => `
-          <article class="job-card">
-            <div>
-              <h3 class="job-title">${esc(s.name)}</h3>
-              <div class="job-meta">${esc(q)}${location ? ' · ' + esc(location) : ''}</div>
-            </div>
-            <a class="apply-link" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">Search ${esc(s.name)}</a>
-          </article>
-        `).join('');
-      } catch (err) {
-        target.innerHTML = `<div class="panel">${esc(err.message)}</div>`;
-      }
-    }
     document.getElementById('searchForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const q = document.getElementById('searchInput').value.trim();
       const location = document.getElementById('locationInput').value.trim();
       loadListings(q, location);
-      document.getElementById('siteHeading').classList.toggle('hidden', !q);
-      if (q) showSiteLinks(q, location, document.getElementById('siteResults'));
-      else document.getElementById('siteResults').innerHTML = '';
     });
 
     // Live job listings shown on the site
     let listings = [];
     let listingRequest = 0;
-    async function loadListings(q = '', location = '') {
+    let listingQuery = { q: '', location: '', provider: '', page: 1 };
+    async function loadListings(q = '', location = '', more = false) {
       const status = document.getElementById('listingStatus');
       const box = document.getElementById('listingResults');
       const request = ++listingRequest;
+      const moreButton = document.getElementById('moreJobsBtn');
+      const query = more
+        ? { ...listingQuery, page: listingQuery.page + 1 }
+        : { q, location, provider: document.getElementById('providerFilter').value, page: 1 };
+      moreButton.disabled = true;
       status.textContent = 'Loading jobs...';
       try {
-        const res = await fetch('/api/jobs/listings?' + new URLSearchParams({ q, location }));
+        const res = await fetch('/api/jobs/listings?' + new URLSearchParams(query));
         const data = await readJsonSafe(res);
         if (!res.ok) throw new Error(data.error || 'Could not load jobs');
         if (request !== listingRequest) return;
-        listings = data.jobs;
+        listingQuery = query;
+        listings = more ? listings.concat(data.jobs) : data.jobs;
+        moreButton.disabled = false;
+        moreButton.classList.toggle('hidden', listings.length >= data.total);
         status.textContent = data.total
           ? `Showing ${listings.length} of ${data.total} openings`
           : 'No matching openings here. Try a shorter search.';
@@ -594,17 +583,16 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
               <a class="apply-link" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">Apply</a>
               <button type="button" data-save-idx="${i}">Save</button>
             </div>
-            <div class="apply-on">Find on:
-              ${(j.sites || []).map((s) => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join('')}
-            </div>
           </article>
         `).join('');
       } catch (err) {
         if (request !== listingRequest) return;
-        box.innerHTML = '';
+        moreButton.disabled = false;
+        if (!more) box.innerHTML = '';
         status.textContent = err.message;
       }
     }
+    document.getElementById('moreJobsBtn').addEventListener('click', () => loadListings('', '', true));
     document.getElementById('listingResults').addEventListener('click', async (e) => {
       const button = e.target.closest('[data-save-idx]');
       const job = button && listings[Number(button.dataset.saveIdx)];
@@ -866,7 +854,13 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 
         if (cv.targetRole) {
           document.getElementById('cvRecommendPanel').classList.remove('hidden');
-          await showSiteLinks(cv.targetRole, '', document.getElementById('cvRecommendList'));
+          const found = await fetch('/api/jobs/listings?' + new URLSearchParams({ q: cv.targetRole }))
+            .then(readJsonSafe).catch(() => ({}));
+          document.getElementById('cvRecommendList').innerHTML = (found.jobs || []).slice(0, 5).map((j) => `
+            <article class="job-card">
+              <div><h3 class="job-title">${esc(j.title)}</h3><div class="job-meta">${esc(j.company)} · ${esc(j.location)}</div></div>
+              <a class="apply-link" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">Apply</a>
+            </article>`).join('') || '<p class="job-meta">No openings match that role right now.</p>';
         }
       } catch (err) {
         const box = document.getElementById('cvAiFeedback');
