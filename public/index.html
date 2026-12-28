@@ -6,48 +6,55 @@
   <title>Jobify — LinkedIn, Naukri &amp; Indeed Job Workspace</title>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
-:root,:root[data-theme="light"]{--bg:#f5f7fb;--surface:#fff;--solid:#fff;--fg:#14213d;--muted:#5b6780;--line:#dde3ee;--accent:#2450d8;--on:#fff;--soft:#eaf0ff;--coral:#c2410c;--hero:#10275c;color-scheme:light}
-:root[data-theme="dark"]{--bg:#0d1220;--surface:#161d2f;--solid:#161d2f;--fg:#eaeefb;--muted:#9ea9c4;--line:#2a344d;--accent:#8aa8ff;--on:#0d1220;--soft:#1f2b4d;--coral:#ff9a6b;--hero:#162650;color-scheme:dark}
+:root,:root[data-theme="dark"]{--bg:#140a22;--surface:rgba(62,34,90,.42);--solid:#24143a;--fg:#f6eefc;--muted:#bfaed2;--line:rgba(226,190,255,.2);--accent:#f3a6d8;--on:#2a0f2c;--shadow:transparent;--lime:#d7ff3f;--coral:#ff6b4a;--sky:#8fd8ff;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f6effc;--surface:rgba(255,255,255,.7);--solid:#fff;--fg:#2a1540;--muted:#6b5684;--line:rgba(90,40,130,.2);--accent:#a3237a;--on:#fff;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:'Jost',system-ui,sans-serif;font-weight:400;line-height:1.55}
-h1,h2,h3,.brand,.stat-value,.num,.pipe b{font-family:'Jost',system-ui,sans-serif;font-weight:600;line-height:1.15}
+body{margin:0;background:radial-gradient(900px 600px at 90% 0,rgba(176,92,220,.35),transparent 70%),radial-gradient(700px 500px at 0 60%,rgba(120,60,180,.22),transparent 70%),var(--bg);color:var(--fg);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.5}
+h1,h2,h3,.brand,.stat-value,.num,.pipe b{font-family:'Jost',system-ui,sans-serif;font-weight:400;line-height:1.08;letter-spacing:0}
 h2{margin-top:0}
-em{font-style:normal;color:var(--accent)}
-button,input,select,textarea,.apply-link{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.55rem .95rem;min-width:0}
+em{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--accent)}
+button,input,select,textarea,.apply-link{font:inherit;font-weight:400;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.55rem .9rem;min-width:0;box-shadow:none}
 select option{background:var(--solid)}
-button,.apply-link{cursor:pointer;font-weight:500;transition:border-color .15s,filter .15s}
-button:hover:not(:disabled){border-color:var(--accent)}
-.apply-link:hover{filter:brightness(1.1)}
-button:disabled{opacity:.5;cursor:default}
+button,.apply-link{cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled),.apply-link:hover{transform:translate(-2px,-2px);box-shadow:0 0 18px rgba(243,166,216,.4)}
+button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.primary,.apply-link{background:var(--accent);color:var(--on);border-color:var(--accent);text-decoration:none}
-.navbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;padding:.7rem max(1rem,calc((100% - 1108px)/2))}
+.primary,.apply-link,.hero .primary{background:linear-gradient(100deg,#f9c3e6,#e58fd0);color:#2a0f2c;border-color:transparent;font-weight:500;text-decoration:none}
+.navbar{position:sticky;top:10px;z-index:20;max-width:1120px;margin:10px auto 0;width:calc(100% - 20px);display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;padding:.65rem .9rem}
 .brand-wrap,.nav-tabs,.nav-actions,.card-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.brand{font-size:1.4rem;font-weight:600;color:var(--fg);text-decoration:none}
-.brand::after{content:".";color:var(--accent)}
-.nav-btn{box-shadow:none;border-color:transparent;background:transparent;font-size:.95rem;padding:.35rem .7rem}
-.nav-btn.active{background:var(--soft);color:var(--accent)}
+.brand{letter-spacing:.35em;text-transform:uppercase;font-size:1.15rem;font-weight:400;color:var(--fg);text-decoration:none}
+.brand::before{content:"✦ ";color:var(--accent)}
+.nav-btn{box-shadow:none;border-color:transparent;background:transparent;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;padding:.35rem .7rem}
+.nav-btn.active{background:transparent;color:var(--accent);border-color:transparent;border-bottom-color:var(--accent);border-radius:0}
 .tagline-pill,.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:.1rem .65rem;font-size:.75rem;font-weight:400;background:transparent;color:var(--muted)}
 .badge{margin-right:.35rem}
-.badge.open{background:var(--soft);color:var(--accent)}
+.badge.open{background:rgba(243,166,216,.16);color:var(--accent)}
 .hidden{display:none}
 .container{max-width:1140px;margin:1.5rem auto 3rem;padding:0 1rem}
 .availability-banner{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;margin-bottom:1.3rem;font-size:.9rem}
-.status-dot{display:inline-block;border-radius:99px;padding:.15rem .7rem;font-weight:400;border:1px solid var(--line);background:var(--soft);color:var(--accent)}
+.status-dot{display:inline-block;border-radius:99px;padding:.15rem .7rem;font-weight:400;border:1px solid var(--line);background:rgba(243,166,216,.16);color:var(--accent)}
 .status-dot.warn{background:rgba(255,209,102,.16);color:var(--fg)}
 .view{display:none}.view.active{display:block;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(12px)}}
-.hero,.panel,.stat-card,.feature-card,.filters,.job-card,.auth-card,.pipe div{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(16,39,92,.06);color:var(--fg)}
-.navbar{background:var(--surface);border-bottom:1px solid var(--line)}
+.navbar,.hero,.panel,.stat-card,.feature-card,.filters,.job-card,.auth-card,.pipe div{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px);color:var(--fg)}
 .hero,.panel,.stat-card,.feature-card,.filters,.job-card,.auth-card{padding:1.15rem}
-.hero{background:var(--hero);border:0;color:#fff;text-align:center;padding:3.5rem 1.2rem;margin-bottom:1.6rem}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 .6rem}
-.hero p{color:#c9d4f5;margin:0 auto 1.5rem;max-width:36rem}
-.hero-search{display:flex;flex-wrap:wrap;gap:.6rem;max-width:760px;margin:0 auto;background:var(--surface);padding:.6rem;border-radius:12px}
-.hero-search input{flex:1 1 200px}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}
-.chips button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);border-radius:99px;padding:.25rem .85rem;font-weight:400;font-size:.9rem}
-.kicker{display:block;color:var(--accent);font-size:.9rem;font-weight:500}
+.hero{background:linear-gradient(120deg,rgba(44,20,70,.2),rgba(150,70,180,.3));min-height:430px;display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;align-items:center;padding:2.5rem 2rem;overflow:hidden}
+.hero h1{font-size:clamp(2.1rem,6vw,4rem);font-weight:300;margin:.8rem 0}
+.hero mark,.hero h1 em{background:none;color:var(--accent);transform:none;padding:0;display:inline-block}
+.hero button:not(.primary){color:var(--fg)}
+.kicker{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem}
+.stack{position:relative;height:340px}
+.orb{position:absolute;inset:0;margin:auto;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe3f6,#d88be0 35%,#6b2f91 70%,#2a1145);box-shadow:0 0 80px rgba(216,139,224,.65)}
+.orb::after{content:"";position:absolute;inset:40% -18%;border:1px solid #f9c3e6;border-radius:50%;rotate:-18deg}
+.ticket{position:absolute;width:auto;max-width:190px;padding:1rem;border-radius:16px;background:rgba(36,18,56,.62);color:#f6eefc;border:1px solid rgba(249,195,230,.3);box-shadow:none;backdrop-filter:blur(10px);font-size:.85rem;animation:bob 5s ease-in-out infinite}
+.ticket b{display:block;font:400 1.05rem 'Jost',sans-serif;color:#f9c3e6}
+.ticket:nth-child(2){top:5px;left:0;right:auto}
+.ticket:nth-child(3){top:120px;right:0;left:auto;animation-delay:-1.5s}
+.ticket:nth-child(4){top:250px;left:6%;right:auto;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -10px}}
+.marquee{overflow:hidden;background:transparent;color:var(--muted);border-block:1px solid var(--line);margin:1.6rem 0;white-space:nowrap;font-weight:400;letter-spacing:.2em;font-size:.8rem;padding:.5rem 0}
+.marquee div{display:inline-block;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
 .grid-3,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-bottom:1.3rem}
 .feature-card button{background:transparent;color:var(--fg)}
 .feature-card h3{font-size:1.5rem;margin:.2rem 0}
@@ -57,9 +64,9 @@ button:disabled{opacity:.5;cursor:default}
 .filters{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.3rem}
 .filters input{flex:1 1 200px}
 .jobs-list{display:grid;gap:1rem}
-.job-card{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.9rem;transition:border-color .15s}
-.job-card:hover{border-color:var(--accent)}
-.job-title{margin:0 0 .4rem;font-size:1.1rem}
+.job-card{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.9rem;transition:transform .2s,border-color .2s}
+.job-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.job-title{margin:0 0 .4rem;font-size:1.3rem}
 .pagination{display:flex;justify-content:center;gap:.8rem;align-items:center;margin-top:1.4rem}
 .cv-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;align-items:start}
 .form-group{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.8rem}.form-group label{font-weight:500;font-size:.86rem}
@@ -67,11 +74,23 @@ textarea{resize:vertical}
 .sheet{background:var(--solid);color:var(--fg)}
 .sheet h1{font-size:2.3rem}
 .meter{height:14px;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:1rem}
-.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9d5fd6,#f3a6d8);transition:width .3s}
 .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:.7rem;margin-bottom:1.2rem}
 .pipe div{padding:.6rem .8rem;font-weight:500}
 .pipe b{display:block;font-size:2rem;color:var(--accent)}
 input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
+.pic{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:12px}
+.feature-card .pic{margin-bottom:.8rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin:1.3rem 0}
+.gallery figure{margin:0}.gallery figcaption{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+.banner{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.3rem}
+.banner h2{font-size:1.9rem;font-weight:300;margin:0}.banner p{margin:.3rem 0 0;color:var(--muted)}
+.banner .pic{max-width:260px}
+.avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#f9c3e6,#8b4fc0);color:#2a0f2c;font-weight:500;font-size:1.3rem;margin-bottom:.6rem}
+.job-card{flex-direction:column;align-items:flex-start;justify-content:space-between}
+.apply-on{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.85rem;color:var(--muted)}
+.apply-on a{color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:.15rem .7rem;text-decoration:none}
+.apply-on a:hover{border-color:var(--accent);color:var(--accent)}
 .table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.7rem;border-bottom:1px dashed var(--line)}
 .auth-card{max-width:440px;margin:1rem auto}
 .msg{display:none;margin-top:.9rem;padding:.6rem;border-radius:10px;border:1px solid var(--line);color:var(--fg)}
@@ -80,14 +99,14 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 .steps li{counter-increment:s;border-top:1px solid var(--accent);padding-top:.7rem;color:var(--muted)}
 .steps li::before{content:"0" counter(s);color:var(--accent);display:block;font-size:1.3rem}
 .steps b{display:block;color:var(--fg);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
-.section-head{font-size:1.6rem;margin:.2rem 0 1rem}
+.section-head{font-size:1.8rem;margin:.2rem 0 1rem;font-weight:300}
 .msg-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:1.3rem;align-items:start}
 .thread-item{width:100%;text-align:left;padding:.75rem;border-radius:10px;border:1px solid var(--line);background:transparent;margin-bottom:.5rem}
-.thread-item.active{border-color:var(--accent);background:var(--soft)}
+.thread-item.active{border-color:var(--accent);background:rgba(243,166,216,.12)}
 .msg-log{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:.6rem;margin-bottom:.9rem;padding-right:.25rem}
 .msg-bubble{padding:.65rem .85rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
-.msg-bubble.mine{border-color:var(--accent);background:var(--soft)}
-@media (max-width:820px){.hero,.cv-layout,.msg-layout{grid-template-columns:minmax(0,1fr)}.hero{padding:1.6rem 1.2rem}.navbar{position:static}.tagline-pill{display:none}#navUser{display:inline-block}#navUser.hidden{display:none}}
+.msg-bubble.mine{border-color:var(--accent);background:rgba(243,166,216,.1)}
+@media (max-width:820px){.hero,.cv-layout,.msg-layout{grid-template-columns:minmax(0,1fr)}.hero{padding:1.6rem 1.2rem}.navbar{position:static}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.navbar,.availability-banner,.cv-form-col,#meterWrap{display:none!important}.cv-layout{display:block}.sheet{box-shadow:none;border:0;background:#fff;color:#111;--muted:#444;--accent:#6b2f91;backdrop-filter:none}body{background:#fff}}
 </style>
@@ -127,38 +146,50 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
     <!-- HOME -->
     <section class="view active" id="view-home">
       <div class="hero">
-        <h1>Find your next job</h1>
-        <p>Browse live openings, keep your CV ready and never miss a last date.</p>
-        <form class="hero-search" id="homeSearchForm">
-          <input type="search" id="homeQuery" placeholder="Role or skill" aria-label="Role or skill" />
-          <input type="text" id="homeLocation" placeholder="Location" aria-label="Location" />
-          <button class="primary" type="submit">Search jobs</button>
-        </form>
-        <div class="chips">
-          <button type="button" data-chip="Analyst">Analyst</button>
-          <button type="button" data-chip="Data">Data</button>
-          <button type="button" data-chip="Engineer">Engineer</button>
-          <button type="button" data-chip="Intern">Intern</button>
+        <div>
+          <span class="kicker">Your career workspace</span>
+          <h1>Find work that feels like <em>your future.</em></h1>
+          <p>Search LinkedIn, Naukri and Indeed, keep your CV ready and get reminded before applications close.</p>
+          <div class="card-actions">
+            <button class="primary" data-nav="jobs" type="button">Browse Jobs →</button>
+            <button data-nav="cv" type="button">Build CV</button>
+            <button data-nav="applications" type="button">Track Applications</button>
+          </div>
+        </div>
+        <div class="stack" aria-hidden="true">
+          <div class="orb"></div>
+          <div class="ticket"><b>01 Discover</b>Search live openings</div>
+          <div class="ticket"><b>02 Tailor</b>Shape your CV</div>
+          <div class="ticket"><b>03 Track</b>Follow every step</div>
         </div>
       </div>
+      <div class="marquee" aria-hidden="true"><div>LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ LINKEDIN ✦ NAUKRI ✦ INDEED ✦ LAST DATE REMINDERS ✦ </div></div>
       <span class="kicker">What's inside</span>
       <h2 class="section-head">Built for a <em>meaningful</em> job search.</h2>
       <div class="grid-3">
         <article class="feature-card">
+          <img class="pic" src="img/search.svg" alt="Searching for jobs" width="400" height="240" />
           <span class="num">01</span><h3>Three Job Sites</h3>
           <p>Type a role once and open the matching search on LinkedIn, Naukri or Indeed.</p>
           <button data-nav="jobs" type="button">Go to Jobs</button>
         </article>
         <article class="feature-card">
+          <img class="pic" src="img/cv.svg" alt="Writing a CV" width="400" height="240" />
           <span class="num">02</span><h3>Instant CV Preview</h3>
           <p>Edit your summary, skills, and experience with live preview and print-to-PDF support.</p>
           <button data-nav="cv" type="button">Open CV Builder</button>
         </article>
         <article class="feature-card">
+          <img class="pic" src="img/reminder.svg" alt="Last date reminder" width="400" height="240" />
           <span class="num">03</span><h3>Application Pipeline</h3>
           <p>Save jobs with their last date and move them across Saved, Applied, Interview, and Offer.</p>
           <button data-nav="applications" type="button">View Tracker</button>
         </article>
+      </div>
+      <div class="gallery">
+        <figure><img class="pic" src="img/laptop.svg" alt="A student applying on a laptop" width="400" height="240" /><figcaption>Apply from anywhere</figcaption></figure>
+        <figure><img class="pic" src="img/interview.svg" alt="An interview between two people" width="400" height="240" /><figcaption>Walk into interviews prepared</figcaption></figure>
+        <figure><img class="pic" src="img/offer.svg" alt="Celebrating a job offer" width="400" height="240" /><figcaption>Celebrate the offer</figcaption></figure>
       </div>
       <span class="kicker">The process</span>
       <h2 class="section-head">From first search to <em>final offer.</em></h2>
@@ -173,6 +204,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 
     <!-- JOBS -->
     <section class="view" id="view-jobs">
+      <div class="panel banner"><div><h2>Find your next role</h2><p>Apply on the company page, or look it up on LinkedIn, Indeed or Naukri.</p></div><img class="pic" src="img/laptop.svg" alt="A student applying on a laptop" width="400" height="240" /></div>
       <form class="filters" id="searchForm">
         <input type="search" id="searchInput" placeholder="Role or skill, e.g. Data Analyst" />
         <input type="text" id="locationInput" placeholder="Location, e.g. Noida" />
@@ -199,6 +231,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 
     <!-- CV -->
     <section class="view" id="view-cv">
+      <div class="panel banner"><div><h2>Make your CV shine</h2><p>Build it, upload it and keep it ready.</p></div><img class="pic" src="img/cv.svg" alt="Writing a CV" width="400" height="240" /></div>
       <div class="cv-layout">
         <section class="panel cv-form-col">
           <h2>CV Builder</h2>
@@ -285,6 +318,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
 
     <!-- APPLICATIONS -->
     <section class="view" id="view-applications">
+      <div class="panel banner"><div><h2>Never miss a last date</h2><p>Track every application in one place.</p></div><img class="pic" src="img/reminder.svg" alt="Last date reminder" width="400" height="240" /></div>
       <div class="pipe" id="pipe"></div>
       <section class="panel" style="margin-bottom:1rem;">
         <h2>Add Application</h2>
@@ -480,7 +514,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
     if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
     document.getElementById('themeToggle').addEventListener('click', () => {
       const root = document.documentElement;
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
       storage.setItem('jobify_theme', next);
     });
@@ -531,20 +565,6 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
       else document.getElementById('siteResults').innerHTML = '';
     });
 
-    // Home page search
-    function searchFromHome(q, location) {
-      document.getElementById('searchInput').value = q;
-      document.getElementById('locationInput').value = location;
-      showView('jobs');
-      document.getElementById('searchForm').requestSubmit();
-      window.scrollTo(0, 0);
-    }
-    document.getElementById('homeSearchForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      searchFromHome(document.getElementById('homeQuery').value.trim(), document.getElementById('homeLocation').value.trim());
-    });
-    document.querySelectorAll('[data-chip]').forEach((el) => el.addEventListener('click', () => searchFromHome(el.dataset.chip, '')));
-
     // Live job listings shown on the site
     let listings = [];
     let listingRequest = 0;
@@ -565,6 +585,7 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
         box.innerHTML = listings.map((j, i) => `
           <article class="job-card">
             <div>
+              <div class="avatar" aria-hidden="true">${esc((j.company || '?').charAt(0).toUpperCase())}</div>
               <h3 class="job-title">${esc(j.title)}</h3>
               <div class="job-meta">${esc(j.company)}${j.location ? ' · ' + esc(j.location) : ''}</div>
               <div class="job-meta">via ${esc(j.via)}</div>
@@ -572,6 +593,9 @@ input[type=file]{max-width:100%}.due{color:var(--coral);font-weight:500}
             <div class="card-actions">
               <a class="apply-link" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">Apply</a>
               <button type="button" data-save-idx="${i}">Save</button>
+            </div>
+            <div class="apply-on">Find on:
+              ${(j.sites || []).map((s) => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`).join('')}
             </div>
           </article>
         `).join('');
